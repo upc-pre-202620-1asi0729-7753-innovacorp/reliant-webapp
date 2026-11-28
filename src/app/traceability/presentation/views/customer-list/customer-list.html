@@ -29,7 +29,7 @@
         @if (customer.linkedAssetOwnerOrganizationId) {
           <span class="pill completed">{{ 'customers.linked' | translate }} #{{ customer.linkedAssetOwnerOrganizationId }}</span>
         } @else {
-          <span class="pill">{{ 'customers.not-linked' | translate }}</span>
+          <span class="pill neutral">{{ 'customers.not-linked' | translate }}</span>
         }
       </td>
     </ng-container>
