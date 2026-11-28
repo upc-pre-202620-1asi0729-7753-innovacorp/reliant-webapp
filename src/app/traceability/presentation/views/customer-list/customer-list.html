@@ -23,6 +23,16 @@
       <th mat-header-cell *matHeaderCellDef mat-sort-header>{{ 'customers.mine-site' | translate }}</th>
       <td mat-cell *matCellDef="let customer"> {{ customer.mineSite }} </td>
     </ng-container>
+    <ng-container matColumnDef="assetOwner">
+      <th mat-header-cell *matHeaderCellDef>{{ 'customers.asset-owner' | translate }}</th>
+      <td mat-cell *matCellDef="let customer">
+        @if (customer.linkedAssetOwnerOrganizationId) {
+          <span class="pill completed">{{ 'customers.linked' | translate }} #{{ customer.linkedAssetOwnerOrganizationId }}</span>
+        } @else {
+          <span class="pill">{{ 'customers.not-linked' | translate }}</span>
+        }
+      </td>
+    </ng-container>
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef>{{ 'customers.actions' | translate }}</th>
       <td mat-cell *matCellDef="let customer">

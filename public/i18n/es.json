@@ -32,7 +32,10 @@
     "actions": "Acciones",
     "new": "Nuevo cliente",
     "edit": "Editar",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "asset-owner": "Asset owner",
+    "linked": "Vinculado a la organización",
+    "not-linked": "Aún no registrado"
   },
   "customer": {
     "new-title": "Nuevo cliente",
@@ -46,7 +49,8 @@
     "error": {
       "legal-name-required": "La razón social es obligatoria",
       "ruc-invalid": "El RUC debe tener 11 dígitos"
-    }
+    },
+    "ruc-hint": "Cuando la minera se registre como asset owner con este RUC, el cliente se vinculará automáticamente."
   },
   "components": {
     "list-title": "Componentes",
