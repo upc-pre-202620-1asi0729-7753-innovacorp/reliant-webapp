@@ -17,4 +17,6 @@ export const environment = {
   platformProviderGeneratedReportsEndpointPath: '/generated-reports',
   platformProviderPlansEndpointPath: '/plans',
   platformProviderSubscriptionsEndpointPath: '/subscriptions',
+  platformProviderAlertsEndpointPath: '/alerts',
+  platformProviderUserPreferencesEndpointPath: '/users/me/preferences',
 };

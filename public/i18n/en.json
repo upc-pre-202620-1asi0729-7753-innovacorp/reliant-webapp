@@ -14,7 +14,9 @@
     "fault-rules": "Fault Rules",
     "quick-start": "Quick start",
     "report-templates": "Report templates",
-    "generated-reports": "Generated reports"
+    "generated-reports": "Generated reports",
+    "alerts": "Alerts",
+    "preferences": "Preferences"
   },
   "home": {
     "title": "Welcome to Reliant",
@@ -893,5 +895,78 @@
         "open_cases": "Open fault cases"
       }
     }
+  },
+  "alerts": {
+    "list-title": "Alerts",
+    "subtitle": "Deviations, critical faults, recurring patterns, recipe mismatches, unassigned sessions and premature failures raised by the platform",
+    "bell-tooltip": "{{count}} pending alerts",
+    "kpi-pending": "Pending",
+    "kpi-critical": "Critical pending",
+    "kpi-escalated": "Escalated",
+    "filter-status": "Status",
+    "filter-severity": "Severity",
+    "refresh": "Refresh",
+    "last-update": "Updated",
+    "empty": "No alerts for the selected filters.",
+    "raised-at": "Raised",
+    "severity": "Severity",
+    "kind": "Kind",
+    "title": "Alert",
+    "status": "Status",
+    "email": "E-mail",
+    "actions": "Actions",
+    "open": "Open",
+    "attend": "Mark as attended",
+    "status-option": {
+      "ALL": "All",
+      "GENERATED": "Pending",
+      "ESCALATED": "Escalated",
+      "ATTENDED": "Attended"
+    },
+    "severity-option": {
+      "ALL": "All",
+      "WARNING": "Warning",
+      "CRITICAL": "Critical"
+    },
+    "kind-option": {
+      "PARAMETER_DEVIATION": "Parameter deviation",
+      "CRITICAL_FAULT": "Critical fault",
+      "RECURRING_PATTERN": "Recurring pattern",
+      "RECIPE_MISMATCH": "Recipe mismatch",
+      "UNASSIGNED_SESSION": "Unassigned session",
+      "PREMATURE_FAILURE": "Premature failure"
+    },
+    "email-option": {
+      "NOT_REQUESTED": "No e-mail requested",
+      "SENT": "E-mail sent to {{count}} recipients",
+      "FAILED": "E-mail failed; the alert stays here"
+    }
+  },
+  "preferences": {
+    "title": "Preferences",
+    "subtitle": "Measurement units and how you want to be alerted",
+    "units": "Measurement units",
+    "temperature": "Temperature",
+    "pressure": "Pressure",
+    "flow": "Flow",
+    "unit-option": {
+      "CELSIUS": "°C (Celsius)",
+      "FAHRENHEIT": "°F (Fahrenheit)",
+      "BAR": "bar",
+      "PSI": "psi",
+      "LPM": "L/min",
+      "SCFH": "SCFH"
+    },
+    "alerts": "Alerts",
+    "alerts-in-app": "Show alerts in the application",
+    "alerts-by-email": "Also send me an e-mail",
+    "minimum-severity": "Minimum severity for e-mail",
+    "minimum-severity-hint": "Warning sends every alert; Critical only the critical ones",
+    "severity-option": {
+      "WARNING": "Warning and above",
+      "CRITICAL": "Critical only"
+    },
+    "save": "Save preferences",
+    "saved": "Preferences saved."
   }
 }

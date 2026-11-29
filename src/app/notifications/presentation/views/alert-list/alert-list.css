@@ -1,0 +1,11 @@
+.subtitle { color: var(--reliant-muted); margin-top: -6px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 12px 0; }
+.kpi { display: flex; flex-direction: column; gap: 4px; }
+.kpi-value { font-size: 28px; font-weight: 700; }
+.kpi-value.critical { color: var(--reliant-fault); }
+.kpi-value.escalated { color: var(--reliant-orange-dark); }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 8px; }
+.full-width { width: 100%; }
+.muted { color: var(--reliant-muted); font-size: 12px; }
+.error { color: var(--reliant-fault); }
+.row-critical { background: var(--reliant-fault-bg); }

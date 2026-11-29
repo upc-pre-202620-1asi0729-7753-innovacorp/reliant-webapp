@@ -14,7 +14,9 @@
     "fault-rules": "Reglas de diagnóstico",
     "quick-start": "Puesta en marcha",
     "report-templates": "Plantillas de reporte",
-    "generated-reports": "Reportes generados"
+    "generated-reports": "Reportes generados",
+    "alerts": "Alertas",
+    "preferences": "Preferencias"
   },
   "home": {
     "title": "Bienvenido a Reliant",
@@ -893,5 +895,78 @@
         "open_cases": "Casos de falla abiertos"
       }
     }
+  },
+  "alerts": {
+    "list-title": "Alertas",
+    "subtitle": "Desviaciones, fallas críticas, patrones recurrentes, recetas incoherentes, sesiones sin asignar y fallas prematuras detectadas por la plataforma",
+    "bell-tooltip": "{{count}} alertas pendientes",
+    "kpi-pending": "Pendientes",
+    "kpi-critical": "Críticas pendientes",
+    "kpi-escalated": "Escaladas",
+    "filter-status": "Estado",
+    "filter-severity": "Severidad",
+    "refresh": "Actualizar",
+    "last-update": "Actualizado",
+    "empty": "No hay alertas para los filtros seleccionados.",
+    "raised-at": "Generada",
+    "severity": "Severidad",
+    "kind": "Tipo",
+    "title": "Alerta",
+    "status": "Estado",
+    "email": "Correo",
+    "actions": "Acciones",
+    "open": "Abrir",
+    "attend": "Marcar como atendida",
+    "status-option": {
+      "ALL": "Todas",
+      "GENERATED": "Pendiente",
+      "ESCALATED": "Escalada",
+      "ATTENDED": "Atendida"
+    },
+    "severity-option": {
+      "ALL": "Todas",
+      "WARNING": "Advertencia",
+      "CRITICAL": "Crítica"
+    },
+    "kind-option": {
+      "PARAMETER_DEVIATION": "Desviación de parámetro",
+      "CRITICAL_FAULT": "Falla crítica",
+      "RECURRING_PATTERN": "Patrón recurrente",
+      "RECIPE_MISMATCH": "Receta incoherente",
+      "UNASSIGNED_SESSION": "Sesión sin asignar",
+      "PREMATURE_FAILURE": "Falla prematura"
+    },
+    "email-option": {
+      "NOT_REQUESTED": "Sin correo solicitado",
+      "SENT": "Correo enviado a {{count}} destinatarios",
+      "FAILED": "El correo falló; la alerta queda aquí"
+    }
+  },
+  "preferences": {
+    "title": "Preferencias",
+    "subtitle": "Unidades de medida y cómo quieres recibir las alertas",
+    "units": "Unidades de medida",
+    "temperature": "Temperatura",
+    "pressure": "Presión",
+    "flow": "Flujo",
+    "unit-option": {
+      "CELSIUS": "°C (Celsius)",
+      "FAHRENHEIT": "°F (Fahrenheit)",
+      "BAR": "bar",
+      "PSI": "psi",
+      "LPM": "L/min",
+      "SCFH": "SCFH"
+    },
+    "alerts": "Alertas",
+    "alerts-in-app": "Mostrar alertas en la aplicación",
+    "alerts-by-email": "Enviarme también un correo",
+    "minimum-severity": "Severidad mínima para el correo",
+    "minimum-severity-hint": "Advertencia envía todas las alertas; Crítica solo las críticas",
+    "severity-option": {
+      "WARNING": "Advertencia y superiores",
+      "CRITICAL": "Solo críticas"
+    },
+    "save": "Guardar preferencias",
+    "saved": "Preferencias guardadas."
   }
 }

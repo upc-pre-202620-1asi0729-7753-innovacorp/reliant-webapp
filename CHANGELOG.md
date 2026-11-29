@@ -2,6 +2,21 @@
 
 All notable changes to the Reliant Web Application are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.0] - 2026-11-28
+
+### Added
+- `Accept-Language` interceptor: the language selected in the UI is sent on every request, so the platform returns its problem details (validation guards, conflicts, not-found) localized in English or Spanish.
+- Diagnosis rules: "Restore FESA defaults" action for administrators and an empty state explaining that no fault case opens without rules (the platform seeds the defaults at sign-up since 2.0.0).
+- Customers: "Asset owner" column showing whether the customer is linked to the mining company's organization, and a RUC hint explaining the automatic link.
+
+### Changed
+- Problem details parsing also surfaces `invalidParams` and `details` emitted by the platform.
+- Billing (plans and subscription) now runs against the platform's Billing bounded context (2.0.0); subscriptions are listed for the signed-in organization without a query parameter.
+- Subscription banner for administrators on every page (plan, monthly price, days left, end date), account menu links to *Subscription* and *Plans*, change-plan action and a 30-day trial notice at sign-up.
+
+### Removed
+- The `json-server` fake API (`server/`) and its dependency: every endpoint is served by the Reliant Platform.
+
 ## [2.0.2] - 2026-11-13
 
 ### Changed

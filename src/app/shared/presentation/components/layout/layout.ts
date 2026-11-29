@@ -8,6 +8,7 @@ import { FooterContent } from '../footer-content/footer-content';
 import { AuthenticationSection } from '../../../../iam/presentation/components/authentication-section/authentication-section';
 import { IamStore } from '../../../../iam/application/iam.store';
 import { SubscriptionBanner } from '../../../../billing/presentation/components/subscription-banner/subscription-banner';
+import { AlertBell } from '../../../../notifications/presentation/components/alert-bell/alert-bell';
 
 interface NavOption {
   link: string;
@@ -34,6 +35,7 @@ interface NavGroup {
     FooterContent,
     AuthenticationSection,
     SubscriptionBanner,
+    AlertBell,
   ],
   templateUrl: './layout.html',
   styleUrl: './layout.css',
@@ -66,6 +68,7 @@ export class Layout {
             icon: 'report',
             visible: supplier,
           },
+          { link: '/notifications/alerts', label: 'option.alerts', icon: 'notifications', visible: signedIn },
         ],
       },
       {
@@ -115,6 +118,7 @@ export class Layout {
           { link: '/billing/subscription', label: 'option.subscription', icon: 'card_membership', visible: admin },
           { link: '/billing/plans', label: 'option.plans', icon: 'workspace_premium', visible: admin },
           { link: '/iam/users', label: 'option.users', icon: 'group', visible: admin },
+          { link: '/iam/preferences', label: 'option.preferences', icon: 'tune', visible: signedIn },
           { link: '/fault-diagnosis/fault-rules', label: 'option.fault-rules', icon: 'rule', visible: supplier && admin },
           { link: '/about', label: 'option.about', icon: 'info', visible: true },
         ],

@@ -1,0 +1,7 @@
+.subtitle { color: var(--reliant-muted); margin-top: -6px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; max-width: 900px; }
+.full-width { width: 100%; }
+.toggles { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+.actions { grid-column: 1 / -1; }
+.error { color: var(--reliant-fault); }
+.ok { color: var(--reliant-ok); }
