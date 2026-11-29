@@ -1,0 +1,104 @@
+<div class="container-with-spacing">
+  <button mat-button (click)="back()"><mat-icon>arrow_back</mat-icon> {{ 'tags.back' | translate }}</button>
+  <h1 class="title">{{ 'tags.title' | translate }}</h1>
+  @if (controller(); as c) {
+    <p class="subtitle">{{ system()?.code }} · {{ 'controllers.number' | translate }} {{ c.controllerNumber }} · {{ c.manufacturer }} {{ c.model }}</p>
+  }
+
+  <div class="card import">
+    <h2>{{ 'tags.import-title' | translate }}</h2>
+    <p class="muted">{{ 'tags.import-hint' | translate }}</p>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>{{ 'tags.catalog' | translate }}</mat-label>
+      <textarea matInput rows="6" [ngModel]="catalogText()" (ngModelChange)="catalogText.set($event)"
+                placeholder="FDR.Oxygen_Flow,REAL,Oxygen flow&#10;FDR.Fuel_Flow,REAL,Fuel flow&#10;HVOF.Recipe_Number,DINT,Loaded recipe&#10;HVOF.Spray_On,BOOL,Gun firing"></textarea>
+    </mat-form-field>
+    @if (parseError()) { <p class="error">{{ parseError() }}</p> }
+    <button mat-raised-button color="primary" (click)="importCatalog()" [disabled]="!catalogText().trim() || store.loading()">
+      <mat-icon>upload_file</mat-icon> {{ 'tags.import' | translate }}
+    </button>
+  </div>
+
+  @if (store.loading()) { <mat-spinner diameter="32"></mat-spinner> }
+  @if (store.error()) { <p class="error">{{ store.error() }}</p> }
+
+  <h2 class="section">{{ 'tags.mapping-title' | translate }} <span class="muted">({{ store.mappedTagCount() }}/{{ store.tags().length }} {{ 'tags.mapped' | translate }})</span></h2>
+  @if (store.tags().length === 0) {
+    <p class="muted">{{ 'tags.empty' | translate }}</p>
+  } @else {
+    <table mat-table [dataSource]="store.tags()" class="mat-elevation-z2 full-width">
+      <ng-container matColumnDef="tagName">
+        <th mat-header-cell *matHeaderCellDef>{{ 'tags.tag' | translate }}</th>
+        <td mat-cell *matCellDef="let t"><strong>{{ t.tagName }}</strong><div class="muted">{{ t.description }}</div></td>
+      </ng-container>
+      <ng-container matColumnDef="dataType">
+        <th mat-header-cell *matHeaderCellDef>{{ 'tags.type' | translate }}</th>
+        <td mat-cell *matCellDef="let t">{{ t.dataType }} <span class="pill">{{ t.canonicalType }}</span></td>
+      </ng-container>
+      <ng-container matColumnDef="role">
+        <th mat-header-cell *matHeaderCellDef>{{ 'tags.role' | translate }}</th>
+        <td mat-cell *matCellDef="let t">
+          <mat-form-field appearance="outline" class="cell-field">
+            <mat-select [(ngModel)]="draftOf(t).role">
+              @for (r of roles; track r) { <mat-option [value]="r">{{ ('tags.role-option.' + r) | translate }}</mat-option> }
+            </mat-select>
+          </mat-form-field>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="subsystem">
+        <th mat-header-cell *matHeaderCellDef>{{ 'tags.subsystem' | translate }}</th>
+        <td mat-cell *matCellDef="let t">
+          @if (draftOf(t).role === 'ANALOG_READING' || draftOf(t).role === 'STATUS_FLAG') {
+            <mat-form-field appearance="outline" class="cell-field">
+              <mat-select [(ngModel)]="draftOf(t).subsystemId">
+                <mat-option [value]="null">—</mat-option>
+                @for (s of subsystems(); track s.id) { <mat-option [value]="s.id">{{ s.alias }} · {{ s.name }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="parameter">
+        <th mat-header-cell *matHeaderCellDef>{{ 'tags.parameter' | translate }}</th>
+        <td mat-cell *matCellDef="let t">
+          @if (draftOf(t).role === 'ANALOG_READING') {
+            <mat-form-field appearance="outline" class="cell-field">
+              <mat-select [(ngModel)]="draftOf(t).parameter">
+                @for (p of parameters(); track p) { <mat-option [value]="p">{{ p }}</mat-option> }
+              </mat-select>
+            </mat-form-field>
+          } @else if (draftOf(t).role !== 'OTHER') {
+            <span class="pill">{{ ('tags.role-option.' + draftOf(t).role) | translate }}</span>
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="unit">
+        <th mat-header-cell *matHeaderCellDef>{{ 'tags.unit' | translate }}</th>
+        <td mat-cell *matCellDef="let t">
+          @if (draftOf(t).role === 'ANALOG_READING') {
+            <mat-form-field appearance="outline" class="cell-field short">
+              <input matInput [(ngModel)]="draftOf(t).unitSymbol" placeholder="lpm">
+            </mat-form-field>
+          }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>{{ 'tags.status' | translate }}</th>
+        <td mat-cell *matCellDef="let t">
+          <span class="pill" [class.completed]="t.status === 'MAPPED'" [class.active]="t.status === 'DISCOVERED'">{{ ('tags.status-option.' + t.status) | translate }}</span>
+          @if (t.confirmedByUserId) { <div class="muted">#{{ t.confirmedByUserId }}</div> }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>{{ 'tags.actions' | translate }}</th>
+        <td mat-cell *matCellDef="let t">
+          <button mat-icon-button color="primary" (click)="confirm(t)" [disabled]="!canConfirm(t) || store.loading()" [matTooltip]="'tags.confirm' | translate">
+            <mat-icon>check_circle</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+    </table>
+  }
+</div>

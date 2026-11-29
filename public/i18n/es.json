@@ -184,7 +184,8 @@
     },
     "error": {
       "required": "Este campo es obligatorio"
-    }
+    },
+    "status-hint": "La telemetría solo se acepta mientras el sistema está Activo. Cambia el estado desde la etiqueta."
   },
   "controllers": {
     "number": "#",
@@ -196,7 +197,8 @@
     "actions": "Acciones",
     "new": "Nuevo controlador",
     "edit": "Editar",
-    "empty": "Aún no hay controladores registrados."
+    "empty": "Aún no hay controladores registrados.",
+    "tags": "Tags"
   },
   "controller": {
     "new-title": "Nuevo controlador",
@@ -968,5 +970,37 @@
     },
     "save": "Guardar preferencias",
     "saved": "Preferencias guardadas."
+  },
+  "tags": {
+    "title": "Catálogo de tags del controlador",
+    "back": "Volver al sistema HVOF",
+    "import-title": "Importar el catálogo exportado del controlador",
+    "import-hint": "Pega la exportación como CSV (tag, tipo de dato, descripción) o como un arreglo JSON. La plataforma normaliza los tipos y propone un rol para cada tag; volver a importar solo agrega los tags nuevos.",
+    "catalog": "Catálogo",
+    "import": "Importar catálogo",
+    "mapping-title": "Mapeo de tags",
+    "mapped": "mapeados",
+    "empty": "Aún no hay tags. Importa el catálogo para empezar.",
+    "tag": "Tag",
+    "type": "Tipo de dato",
+    "role": "Rol",
+    "subsystem": "Subsistema",
+    "parameter": "Parámetro del proceso",
+    "unit": "Unidad",
+    "status": "Estado",
+    "actions": "Acciones",
+    "confirm": "Confirmar mapeo",
+    "role-option": {
+      "ANALOG_READING": "Lectura analógica",
+      "STATUS_FLAG": "Indicador de estado",
+      "RECIPE_NUMBER": "Número de receta",
+      "SPRAY_ACTIVE": "Rociado activo",
+      "OTHER": "Ignorar"
+    },
+    "status-option": {
+      "DISCOVERED": "Descubierto",
+      "MAPPED": "Mapeado",
+      "IGNORED": "Ignorado"
+    }
   }
 }
