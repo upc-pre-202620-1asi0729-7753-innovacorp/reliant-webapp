@@ -1063,7 +1063,14 @@
     "hourmeter-at-entry": "Hourmeter at entry",
     "sessions": "Spray sessions",
     "field-returns": "Field returns",
-    "no-field-returns": "No field returns registered."
+    "no-field-returns": "No field returns registered.",
+    "certificates": "Certificates and reports",
+    "no-certificates": "No certificates or session reports generated for this component yet.",
+    "generated-at": "Generated",
+    "report-kind": "Kind",
+    "file": "File",
+    "subject": "Subject",
+    "certificates-hint": "The PDF is produced on the supplier side when the report is generated; this registry proves which certificates exist for the component."
   },
   "field-return": {
     "title": "Register field return",
@@ -1122,5 +1129,25 @@
     "cases": "Cases",
     "last": "Last case",
     "recurring": "Recurring"
+  },
+  "sharing": {
+    "title": "Share template",
+    "share": "Share",
+    "owner": "Owner",
+    "users": "Users",
+    "user-ids": "User ids (comma separated)",
+    "user-ids-hint": "Ask your administrator for the ids in Users.",
+    "visibility-option": {
+      "PRIVATE": "Private",
+      "ORGANIZATION": "Organization",
+      "SHARED": "Shared"
+    },
+    "visibility-hint": {
+      "PRIVATE": "Only you can see it and generate reports with it.",
+      "ORGANIZATION": "Everyone in your organization can use it; only you can edit it.",
+      "SHARED": "Only the users you choose (and you) can use it."
+    },
+    "cancel": "Cancel",
+    "save": "Save"
   }
 }

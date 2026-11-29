@@ -116,5 +116,38 @@
         </table>
       }
     </section>
+
+    <section class="card">
+      <h2>{{ 'component-detail.certificates' | translate }}</h2>
+      @if (reporting.componentReports().length === 0) {
+        <p class="muted">{{ 'component-detail.no-certificates' | translate }}</p>
+      } @else {
+        <table mat-table [dataSource]="reporting.componentReports()" class="full-width">
+          <ng-container matColumnDef="generatedAt">
+            <th mat-header-cell *matHeaderCellDef>{{ 'component-detail.generated-at' | translate }}</th>
+            <td mat-cell *matCellDef="let r">{{ r.generatedAt | date:'medium' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="kind">
+            <th mat-header-cell *matHeaderCellDef>{{ 'component-detail.report-kind' | translate }}</th>
+            <td mat-cell *matCellDef="let r">{{ ('reports.subject.' + r.subjectType) | translate }}</td>
+          </ng-container>
+          <ng-container matColumnDef="fileName">
+            <th mat-header-cell *matHeaderCellDef>{{ 'component-detail.file' | translate }}</th>
+            <td mat-cell *matCellDef="let r"><mat-icon inline>picture_as_pdf</mat-icon> {{ r.fileName }}</td>
+          </ng-container>
+          <ng-container matColumnDef="subject">
+            <th mat-header-cell *matHeaderCellDef>{{ 'component-detail.subject' | translate }}</th>
+            <td mat-cell *matCellDef="let r">
+              @if (r.subjectType === 'spray_session' && iam.isSupplier()) {
+                <a class="pill active" [routerLink]="['/process-monitoring/spray-sessions', r.subjectId]">#{{ r.subjectId }}</a>
+              } @else { #{{ r.subjectId }} }
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="reportColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: reportColumns;"></tr>
+        </table>
+        <p class="muted">{{ 'component-detail.certificates-hint' | translate }}</p>
+      }
+    </section>
   }
 </div>

@@ -15,6 +15,7 @@ import {TraceabilityStore} from '../../../application/traceability.store';
 import {IamStore} from '../../../../iam/application/iam.store';
 import {FieldReturnDialog} from '../../components/field-return-dialog/field-return-dialog';
 import {RegisterFieldReturnRequest} from '../../../infrastructure/field-returns-response';
+import {ReportingStore} from '../../../../reporting/application/reporting.store';
 
 /** Everything Traceability knows about a component (US17): recuperations with their sessions and the field returns (US40, US43). */
 @Component({
@@ -26,6 +27,7 @@ import {RegisterFieldReturnRequest} from '../../../infrastructure/field-returns-
 export class ComponentDetail {
   readonly store = inject(TraceabilityStore);
   readonly iam = inject(IamStore);
+  readonly reporting = inject(ReportingStore);
   #route = inject(ActivatedRoute);
   #router = inject(Router);
   #dialog = inject(MatDialog);
@@ -39,11 +41,15 @@ export class ComponentDetail {
 
   readonly recuperationColumns = ['workOrderNumber', 'receivedAt', 'completedAt', 'hourmeterAtEntry', 'status', 'sessions'];
   readonly fieldReturnColumns = ['returnedAt', 'hourmeter', 'serviceLife', 'pcrTarget', 'outcome', 'reason', 'origin'];
+  readonly reportColumns = ['generatedAt', 'kind', 'fileName', 'subject'];
 
   constructor() {
     effect(() => {
       const id = this.componentId();
-      if (id) this.store.loadHistory(id);
+      if (id) {
+        this.store.loadHistory(id);
+        this.reporting.loadComponentReports(id);
+      }
     });
   }
 

@@ -21,13 +21,19 @@
             <h2>{{ t.name }}</h2>
             @if (t.defaultForKind) { <span class="pill active">{{ 'reports.default' | translate }}</span> }
             @if (!t.isActive) { <span class="pill interrupted">{{ 'reports.status-option.archived' | translate }}</span> }
+            <span class="pill" [class.active]="t.visibility === 'SHARED'" [matTooltip]="t.visibility === 'SHARED' ? (t.sharedWithUserIds.length + ' ' + ('sharing.users' | translate | lowercase)) : ''">
+              <mat-icon inline>{{ t.visibility === 'PRIVATE' ? 'lock' : t.visibility === 'SHARED' ? 'group' : 'apartment' }}</mat-icon>
+              {{ ('sharing.visibility-option.' + t.visibility) | translate }}
+            </span>
+            @if (!isOwner(t)) { <span class="pill">{{ 'sharing.owner' | translate }} #{{ t.ownerUserId }}</span> }
           </div>
           <p class="kind">{{ ('reports.kind.' + t.reportKind) | translate }} · {{ t.pageSize | uppercase }} {{ ('reports.orientation-option.' + t.orientation) | translate }}</p>
           <p class="desc">{{ t.description }}</p>
           <p class="meta">{{ t.sections.length }} {{ 'reports.sections' | translate | lowercase }} · {{ t.widgetCount }} {{ 'reports.widgets' | translate | lowercase }}</p>
-          @if (canEdit()) {
+          @if (canEdit() && t.editable) {
             <div class="actions">
               @if (t.isActive) { <button mat-stroked-button (click)="edit(t.id)"><mat-icon>edit</mat-icon> {{ 'reports.edit' | translate }}</button> }
+              @if (isOwner(t)) { <button mat-stroked-button (click)="share(t)"><mat-icon>share</mat-icon> {{ 'sharing.share' | translate }}</button> }
               <button mat-button (click)="toggleStatus(t.id, t.isActive)">
                 <mat-icon>{{ t.isActive ? 'archive' : 'unarchive' }}</mat-icon> {{ (t.isActive ? 'reports.archive' : 'reports.reactivate') | translate }}
               </button>
