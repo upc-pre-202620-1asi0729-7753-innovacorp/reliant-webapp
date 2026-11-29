@@ -34,6 +34,12 @@
     </mat-form-field>
     <button mat-button (click)="clearFilters()"><mat-icon>filter_alt_off</mat-icon> {{ 'spray-sessions.clear-filters' | translate }}</button>
   </div>
+  @if (store.unassignedCount() > 0) {
+    <div class="unassigned-banner">
+      <mat-icon>sensors</mat-icon>
+      <span>{{ 'spray-sessions.unassigned-banner' | translate: {count: store.unassignedCount()} }}</span>
+    </div>
+  }
   @if (filtered().length === 0 && !store.loading()) {
     <p class="empty">{{ 'spray-sessions.empty' | translate }}</p>
   }
@@ -78,6 +84,9 @@
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef>{{ 'spray-sessions.actions' | translate }}</th>
       <td mat-cell *matCellDef="let s">
+        @if (s.isUnassigned) {
+          <button mat-flat-button color="primary" type="button" (click)="assign(s)"><mat-icon>assignment_turned_in</mat-icon> {{ 'spray-sessions.assign' | translate }}</button>
+        }
         <button mat-icon-button aria-label="{{ 'spray-sessions.open' | translate }}" (click)="openSession(s.id)"><mat-icon>monitoring</mat-icon></button>
         <button mat-button type="button" (click)="openReport(s.id)">
           {{ 'session-report.open' | translate }}

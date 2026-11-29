@@ -39,6 +39,26 @@ export class SpraySessionsApiEndpoint extends BaseApiEndpoint<SpraySession, Spra
     );
   }
 
+  /** PATCH /spray-sessions/{id}/assignment: UNASSIGNED → ACTIVE with the recuperation and recipe chosen by the supervisor (US57). */
+  assign(spraySessionId: number, recuperationId: number, recipeNumber: number): Observable<SpraySession> {
+    return this.http.patch<SpraySessionResource>(`${this.endpointUrl}/${spraySessionId}/assignment`, {recuperationId, recipeNumber}).pipe(
+      map(resource => this.assembler.toEntityFromResource(resource)),
+      catchError(this.handleError('Failed to assign session'))
+    );
+  }
+
+  /** GET /hvof-systems/{id}/spray-sessions?from&to: history of a system (US24). */
+  getByHvofSystem(hvofSystemId: number, from?: Date | null, to?: Date | null): Observable<SpraySession[]> {
+    const params: Record<string, string> = {};
+    if (from) params['from'] = from.toISOString();
+    if (to) params['to'] = to.toISOString();
+    const url = `${environment.platformProviderApiBaseUrl}${environment.platformProviderHvofSystemsEndpointPath}/${hvofSystemId}/spray-sessions`;
+    return this.http.get<SpraySessionResource[]>(url, {params}).pipe(
+      map(resources => resources.map(r => this.assembler.toEntityFromResource(r))),
+      catchError(this.handleError('Failed to fetch the sessions of the system'))
+    );
+  }
+
   getReadings(spraySessionId: number, band?: string): Observable<ProcessReading[]> {
     const options = band ? {params: {band}} : {};
     return this.http.get<ProcessReadingResource[]>(`${this.endpointUrl}/${spraySessionId}/readings`, options).pipe(

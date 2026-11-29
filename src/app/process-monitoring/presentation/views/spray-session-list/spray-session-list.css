@@ -34,3 +34,5 @@
   opacity: .7;
   margin: 16px 0;
 }
+.status-unassigned  { background: #ffedd5; color: #c2410c; }
+.unassigned-banner { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: var(--reliant-warn-bg); color: var(--reliant-orange-dark); margin-bottom: 12px; }

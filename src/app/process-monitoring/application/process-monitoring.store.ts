@@ -13,6 +13,12 @@ export class ProcessMonitoringStore {
   readonly #sessionsSignal = signal<SpraySession[]>([]);
   readonly sessions = this.#sessionsSignal.asReadonly();
   readonly activeSessions = computed(() => this.sessions().filter(s => s.isActive));
+  readonly unassignedSessions = computed(() => this.sessions().filter(s => s.isUnassigned));
+  readonly unassignedCount = computed(() => this.unassignedSessions().length);
+
+  /** History of one HVOF system, loaded on demand (US24). */
+  readonly #systemSessionsSignal = signal<SpraySession[]>([]);
+  readonly systemSessions = this.#systemSessionsSignal.asReadonly();
 
   readonly #loadingSignal = signal<boolean>(false);
   readonly loading = this.#loadingSignal.asReadonly();
@@ -48,7 +54,7 @@ export class ProcessMonitoringStore {
   });
 
   readonly sessionsByStatus = computed(() => {
-    const counts: Record<SpraySessionStatus, number> = {active: 0, completed: 0, aborted: 0, interrupted: 0};
+    const counts: Record<SpraySessionStatus, number> = {unassigned: 0, active: 0, completed: 0, aborted: 0, interrupted: 0};
     for (const session of this.sessions()) counts[session.status]++;
     return counts;
   });
@@ -98,6 +104,20 @@ export class ProcessMonitoringStore {
     }, 'Failed to start session');
   }
 
+  assignSession(id: number, recuperationId: number, recipeNumber: number): void {
+    this.#run(this.#api.assignSession(id, recuperationId, recipeNumber), assigned =>
+      this.#sessionsSignal.update(list => list.map(s => s.id === assigned.id ? assigned : s)), 'Failed to assign session');
+  }
+
+  /** Re-reads one session (verification, passes and status change with the telemetry). */
+  refreshSession(id: number): void {
+    this.#api.getSession(id).subscribe({next: fresh => this.#sessionsSignal.update(list => list.map(s => s.id === fresh.id ? fresh : s))});
+  }
+
+  loadSystemSessions(hvofSystemId: number, from?: Date | null, to?: Date | null): void {
+    this.#run(this.#api.getSessionsByHvofSystem(hvofSystemId, from, to), sessions => this.#systemSessionsSignal.set(sessions), 'Failed to load the sessions of the system');
+  }
+
   completeSession(id: number): void {
     this.#run(this.#api.completeSession(id), updated => {
       this.#sessionsSignal.update(list => list.map(s => (s.id === updated.id ? updated : s)));
@@ -136,6 +156,7 @@ export class ProcessMonitoringStore {
         this.#readingsSignal.set(readings);
         this.#lastUpdateSignal.set(new Date());
         this.#errorSignal.set(null);
+        this.refreshSession(sessionId);
       }
     });
   }

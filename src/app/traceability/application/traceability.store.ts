@@ -120,7 +120,7 @@ export class TraceabilityStore {
     }, 'Failed to register component');
   }
 
-  getRecuperationById(id: number): Signal<Recuperation | undefined> {
+  getRecuperationById(id: number | null): Signal<Recuperation | undefined> {
     return computed(() => id ? this.recuperations().find(r => r.id === id) : undefined);
   }
 

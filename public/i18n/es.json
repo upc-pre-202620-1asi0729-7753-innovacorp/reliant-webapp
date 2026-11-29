@@ -185,7 +185,8 @@
     "error": {
       "required": "Este campo es obligatorio"
     },
-    "status-hint": "La telemetría solo se acepta mientras el sistema está Activo. Cambia el estado desde la etiqueta."
+    "status-hint": "La telemetría solo se acepta mientras el sistema está Activo. Cambia el estado desde la etiqueta.",
+    "tab-sessions": "Sesiones"
   },
   "controllers": {
     "number": "#",
@@ -291,7 +292,16 @@
       "active": "Activa",
       "completed": "Completada",
       "aborted": "Abortada",
-      "interrupted": "Interrumpida"
+      "interrupted": "Interrumpida",
+      "unassigned": "Sin asignar"
+    },
+    "assign": "Asignar",
+    "verification": "Verificación de receta",
+    "unassigned-banner": "{{count}} sesión(es) abiertas por la telemetría esperan ser asignadas a una orden y receta.",
+    "verification-option": {
+      "PENDING": "Pendiente",
+      "VERIFIED": "Verificada",
+      "MISMATCH": "No coincide"
     }
   },
   "spray-session": {
@@ -410,7 +420,11 @@
     "analysis": "Análisis",
     "tab-live": "En vivo",
     "tab-trends": "Tendencias",
-    "generate-pdf": "Generar PDF"
+    "generate-pdf": "Generar PDF",
+    "verification": "Receta del controlador",
+    "applicability-warning": "Receta no aplicable al componente",
+    "spraying-since": "Rociando desde",
+    "unassigned-hint": "La telemetría abrió esta sesión porque el sistema no tenía una activa. Asígnala a una orden de recuperación y una receta para clasificar las lecturas contra sus bandas."
   },
   "page-not-found": {
     "title": "Página no encontrada",
@@ -1018,5 +1032,19 @@
     "add": "Agregar parámetro derivado",
     "cancel": "Cancelar",
     "save": "Guardar"
+  },
+  "assign-session": {
+    "title": "Asignar sesión",
+    "hint": "Las lecturas y pasadas ya recibidas se conservan; las bandas de la receta elegida se congelan desde ahora.",
+    "order": "Orden de recuperación",
+    "recipe": "Receta activa",
+    "no-orders": "No hay órdenes abiertas. Abre una en Trazabilidad primero.",
+    "no-recipes": "El sistema no tiene receta activa.",
+    "cancel": "Cancelar",
+    "confirm": "Asignar"
+  },
+  "system-sessions": {
+    "search": "Buscar",
+    "empty": "No hay sesiones de este sistema en el rango seleccionado."
   }
 }

@@ -1,0 +1,26 @@
+<h2 mat-dialog-title>{{ 'assign-session.title' | translate }} #{{ session.id }}</h2>
+<mat-dialog-content [formGroup]="form">
+  <p class="hint">{{ 'assign-session.hint' | translate }}</p>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'assign-session.order' | translate }}</mat-label>
+    <mat-select formControlName="recuperationId">
+      @for (r of orders(); track r.id) {
+        <mat-option [value]="r.id">{{ r.workOrderNumber }} · {{ traceability.componentSerialOf(r.componentId) }}</mat-option>
+      }
+    </mat-select>
+    @if (orders().length === 0) { <mat-hint>{{ 'assign-session.no-orders' | translate }}</mat-hint> }
+  </mat-form-field>
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>{{ 'assign-session.recipe' | translate }}</mat-label>
+    <mat-select formControlName="recipeNumber">
+      @for (r of recipes(); track r.id) {
+        <mat-option [value]="r.recipeNumber">#{{ r.recipeNumber }} · {{ r.name }}</mat-option>
+      }
+    </mat-select>
+    @if (recipes().length === 0) { <mat-hint>{{ 'assign-session.no-recipes' | translate }}</mat-hint> }
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">{{ 'assign-session.cancel' | translate }}</button>
+  <button mat-raised-button color="primary" (click)="confirm()" [disabled]="form.invalid">{{ 'assign-session.confirm' | translate }}</button>
+</mat-dialog-actions>

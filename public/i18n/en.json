@@ -185,7 +185,8 @@
     "error": {
       "required": "This field is required"
     },
-    "status-hint": "Telemetry is only accepted while the system is Active. Change the status from the chip."
+    "status-hint": "Telemetry is only accepted while the system is Active. Change the status from the chip.",
+    "tab-sessions": "Sessions"
   },
   "controllers": {
     "number": "#",
@@ -291,7 +292,16 @@
       "active": "Active",
       "completed": "Completed",
       "aborted": "Aborted",
-      "interrupted": "Interrupted"
+      "interrupted": "Interrupted",
+      "unassigned": "Unassigned"
+    },
+    "assign": "Assign",
+    "verification": "Recipe check",
+    "unassigned-banner": "{{count}} session(s) opened by telemetry are waiting to be assigned to an order and recipe.",
+    "verification-option": {
+      "PENDING": "Pending",
+      "VERIFIED": "Verified",
+      "MISMATCH": "Mismatch"
     }
   },
   "spray-session": {
@@ -410,7 +420,11 @@
     "analysis": "Analysis",
     "tab-live": "Live",
     "tab-trends": "Trends",
-    "generate-pdf": "Generate PDF"
+    "generate-pdf": "Generate PDF",
+    "verification": "Controller recipe",
+    "applicability-warning": "Recipe not applicable to the component",
+    "spraying-since": "Spraying since",
+    "unassigned-hint": "Telemetry opened this session because the system had no active one. Assign it to a recuperation order and recipe to classify the readings against its bands."
   },
   "page-not-found": {
     "title": "Page not found",
@@ -1018,5 +1032,19 @@
     "add": "Add derived parameter",
     "cancel": "Cancel",
     "save": "Save"
+  },
+  "assign-session": {
+    "title": "Assign session",
+    "hint": "The readings and passes already received are kept; the bands of the chosen recipe are frozen from now on.",
+    "order": "Recuperation order",
+    "recipe": "Active recipe",
+    "no-orders": "No open orders. Open one in Traceability first.",
+    "no-recipes": "The system has no active recipe.",
+    "cancel": "Cancel",
+    "confirm": "Assign"
+  },
+  "system-sessions": {
+    "search": "Search",
+    "empty": "No sessions of this system in the selected range."
   }
 }

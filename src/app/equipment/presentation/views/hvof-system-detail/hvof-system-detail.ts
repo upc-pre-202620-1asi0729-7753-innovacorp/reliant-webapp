@@ -8,6 +8,7 @@ import {MatDialog} from '@angular/material/dialog';
 import {MatTooltipModule} from '@angular/material/tooltip';
 import {DerivedParametersDialog} from '../../components/derived-parameters-dialog/derived-parameters-dialog';
 import {DerivedParameter, Recipe} from '../../../domain/model/recipe.entity';
+import {SystemSessionHistory} from '../../../../process-monitoring/presentation/components/system-session-history/system-session-history';
 import {HvofSystemStatus} from '../../../domain/model/hvof-system.entity';
 import {MatTableModule} from '@angular/material/table';
 import {MatButtonModule} from '@angular/material/button';
@@ -25,7 +26,7 @@ import {MatExpansionModule} from '@angular/material/expansion';
 
 @Component({
   selector: 'app-hvof-system-detail',
-  imports: [MatTabsModule, MatMenuModule, MatTooltipModule, MatTableModule, MatButtonModule, MatIconModule, MatChipsModule, TranslatePipe, MatAccordion, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle, MatExpansionPanelDescription],
+  imports: [MatTabsModule, MatMenuModule, MatTooltipModule, SystemSessionHistory, MatTableModule, MatButtonModule, MatIconModule, MatChipsModule, TranslatePipe, MatAccordion, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle, MatExpansionPanelDescription],
   templateUrl: './hvof-system-detail.html',
   styleUrl: './hvof-system-detail.css'
 })
