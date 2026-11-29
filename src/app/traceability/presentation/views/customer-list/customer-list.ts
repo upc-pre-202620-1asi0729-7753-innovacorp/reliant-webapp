@@ -19,7 +19,7 @@ import {TraceabilityStore} from '../../../application/traceability.store';
 export class CustomerList {
   readonly store = inject(TraceabilityStore);
   protected router = inject(Router);
-  displayedColumns: string[] = ['id', 'legalName', 'ruc', 'mineSite', 'actions'];
+  displayedColumns: string[] = ['id', 'legalName', 'ruc', 'mineSite', 'assetOwner', 'actions'];
   readonly sort = viewChild(MatSort);
   readonly paginator = viewChild(MatPaginator);
 
