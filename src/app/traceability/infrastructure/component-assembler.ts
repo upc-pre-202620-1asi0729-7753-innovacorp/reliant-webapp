@@ -17,7 +17,10 @@ export class ComponentAssembler implements BaseAssembler<RecoveredComponent, Com
       machineModel: resource.machineModel,
       customerId: resource.customerId,
       pcrTargetHours: resource.pcrTargetHours,
-      status: resource.status
+      status: resource.status,
+      supplierOrganizationId: resource.supplierOrganizationId ?? null,
+      supplierLegalName: resource.supplierLegalName ?? null,
+      lastDeliveredAt: resource.lastDeliveredAt ?? null
     });
   }
 

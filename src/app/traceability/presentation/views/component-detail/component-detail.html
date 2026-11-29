@@ -1,0 +1,120 @@
+<div class="container-with-spacing">
+  <button mat-button (click)="back()"><mat-icon>arrow_back</mat-icon> {{ 'component-detail.back' | translate }}</button>
+  @if (store.loading() && !component()) { <mat-spinner diameter="40"></mat-spinner> }
+  @if (store.error()) { <p class="error">{{ store.error() }}</p> }
+
+  @if (component(); as c) {
+    <h1 class="title">{{ c.serialNumber }} · {{ ('component.type-option.' + c.componentType) | translate }}</h1>
+    <p class="subtitle">
+      <mat-chip-set>
+        <mat-chip>P/N {{ c.partNumber }}</mat-chip>
+        <mat-chip>{{ c.machineManufacturer }} {{ c.machineModel }}</mat-chip>
+        <mat-chip>{{ 'components.pcr-target-hours' | translate }}: {{ c.pcrTargetHours }} h</mat-chip>
+        <mat-chip>{{ ('component.status-option.' + c.status) | translate }}</mat-chip>
+        @if (c.supplierLegalName) { <mat-chip>{{ 'components.supplier' | translate }}: {{ c.supplierLegalName }}</mat-chip> }
+        @if (iam.isSupplier()) { <mat-chip>{{ 'components.customer' | translate }}: {{ store.customerNameOf(c.customerId) }}</mat-chip> }
+      </mat-chip-set>
+    </p>
+
+    <section class="card">
+      <h2>{{ 'component-detail.recuperations' | translate }}</h2>
+      @if (recuperations().length === 0) {
+        <p class="muted">{{ 'component-detail.no-recuperations' | translate }}</p>
+      } @else {
+        <table mat-table [dataSource]="recuperations()" class="full-width">
+          <ng-container matColumnDef="workOrderNumber">
+            <th mat-header-cell *matHeaderCellDef>{{ 'recuperations.work-order' | translate }}</th>
+            <td mat-cell *matCellDef="let r">{{ r.workOrderNumber }}</td>
+          </ng-container>
+          <ng-container matColumnDef="receivedAt">
+            <th mat-header-cell *matHeaderCellDef>{{ 'recuperations.received-at' | translate }}</th>
+            <td mat-cell *matCellDef="let r">{{ r.receivedAt | date:'mediumDate' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="completedAt">
+            <th mat-header-cell *matHeaderCellDef>{{ 'component-detail.completed-at' | translate }}</th>
+            <td mat-cell *matCellDef="let r">{{ r.completedAt ? (r.completedAt | date:'mediumDate') : '—' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="hourmeterAtEntry">
+            <th mat-header-cell *matHeaderCellDef>{{ 'component-detail.hourmeter-at-entry' | translate }}</th>
+            <td mat-cell *matCellDef="let r">{{ r.hourmeterAtEntry | number }} h</td>
+          </ng-container>
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>{{ 'recuperations.status' | translate }}</th>
+            <td mat-cell *matCellDef="let r">{{ ('recuperation.status-option.' + r.status) | translate }}</td>
+          </ng-container>
+          <ng-container matColumnDef="sessions">
+            <th mat-header-cell *matHeaderCellDef>{{ 'component-detail.sessions' | translate }}</th>
+            <td mat-cell *matCellDef="let r">
+              @for (s of r.linkedSessions; track s.sessionId) {
+                @if (iam.isSupplier()) {
+                  <a class="pill active" [routerLink]="['/process-monitoring/spray-sessions', s.sessionId]">#{{ s.sessionId }}</a>
+                } @else {
+                  <span class="pill">#{{ s.sessionId }}</span>
+                }
+              }
+              @if (r.linkedSessions.length === 0) { <span class="muted">—</span> }
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="recuperationColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: recuperationColumns;"></tr>
+        </table>
+      }
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>{{ 'component-detail.field-returns' | translate }}</h2>
+        <button mat-raised-button color="primary" (click)="registerReturn()" [disabled]="deliveredRecuperations().length === 0" [matTooltip]="deliveredRecuperations().length === 0 ? ('field-return.needs-delivery' | translate) : ''">
+          <mat-icon>assignment_return</mat-icon> {{ 'field-return.register' | translate }}
+        </button>
+      </div>
+      @if (fieldReturns().length === 0) {
+        <p class="muted">{{ 'component-detail.no-field-returns' | translate }}</p>
+      } @else {
+        <table mat-table [dataSource]="fieldReturns()" class="full-width">
+          <ng-container matColumnDef="returnedAt">
+            <th mat-header-cell *matHeaderCellDef>{{ 'field-return.returned-at' | translate }}</th>
+            <td mat-cell *matCellDef="let f">{{ f.returnedAt | date:'mediumDate' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="hourmeter">
+            <th mat-header-cell *matHeaderCellDef>{{ 'field-return.hourmeters' | translate }}</th>
+            <td mat-cell *matCellDef="let f">{{ f.hourmeterAtDelivery ?? '—' }} → {{ f.hourmeterAtReturn | number }} h</td>
+          </ng-container>
+          <ng-container matColumnDef="serviceLife">
+            <th mat-header-cell *matHeaderCellDef>{{ 'field-return.service-life' | translate }}</th>
+            <td mat-cell *matCellDef="let f">{{ f.serviceLifeHours !== null ? (f.serviceLifeHours | number) + ' h' : '—' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="pcrTarget">
+            <th mat-header-cell *matHeaderCellDef>{{ 'field-return.pcr-target' | translate }}</th>
+            <td mat-cell *matCellDef="let f">{{ f.pcrTargetHours !== null ? (f.pcrTargetHours | number) + ' h' : '—' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="outcome">
+            <th mat-header-cell *matHeaderCellDef>{{ 'field-return.outcome' | translate }}</th>
+            <td mat-cell *matCellDef="let f">
+              <span class="pill" [class.completed]="f.pcrOutcome === 'ACHIEVED'" [class.shutdown]="f.isPrematureFailure">{{ ('field-return.outcome-option.' + f.pcrOutcome) | translate }}</span>
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="reason">
+            <th mat-header-cell *matHeaderCellDef>{{ 'field-return.reason' | translate }}</th>
+            <td mat-cell *matCellDef="let f">{{ f.reason }}</td>
+          </ng-container>
+          <ng-container matColumnDef="origin">
+            <th mat-header-cell *matHeaderCellDef>{{ 'field-return.origin-sessions' | translate }}</th>
+            <td mat-cell *matCellDef="let f">
+              @for (id of f.originSpraySessionIds; track id) {
+                @if (iam.isSupplier()) {
+                  <a class="pill" [class.shutdown]="f.isPrematureFailure" [routerLink]="['/process-monitoring/spray-sessions', id]">#{{ id }}</a>
+                } @else {
+                  <span class="pill">#{{ id }}</span>
+                }
+              }
+              @if (f.originSpraySessionIds.length === 0) { <span class="muted">—</span> }
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="fieldReturnColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: fieldReturnColumns;" [class.row-premature]="row.isPrematureFailure"></tr>
+        </table>
+      }
+    </section>
+  }
+</div>

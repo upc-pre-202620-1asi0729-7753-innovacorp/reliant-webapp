@@ -7,6 +7,8 @@ export const environment = {
   platformProviderRolesEndpointPath: '/roles',
   platformProviderCustomersEndpointPath: '/customers',
   platformProviderComponentsEndpointPath: '/components',
+  platformProviderFieldReturnsEndpointPath: '/field-returns',
+  platformProviderPcrComplianceEndpointPath: '/pcr-compliance',
   platformProviderRecuperationsEndpointPath: '/recuperations',
   platformProviderHvofSystemsEndpointPath: '/hvof-systems',
   platformProviderRecipesEndpointPath: '/recipes',
