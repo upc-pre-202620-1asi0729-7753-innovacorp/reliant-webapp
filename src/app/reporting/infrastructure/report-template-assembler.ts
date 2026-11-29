@@ -12,7 +12,8 @@ export class ReportTemplateAssembler implements BaseAssembler<ReportTemplate, Re
       id: r.id, organizationId: r.organizationId, ownerUserId: r.ownerUserId, name: r.name, description: r.description ?? '', reportKind: r.reportKind,
       primaryColor: r.primaryColor, secondaryColor: r.secondaryColor, headerText: r.headerText ?? '', footerText: r.footerText ?? '', pageSize: r.pageSize,
       orientation: r.orientation, showSignatureBlock: r.showSignatureBlock, defaultForKind: r.defaultForKind, status: r.status,
-      sections: (r.sections ?? []).map(s => ({title: s.title, sectionOrder: s.sectionOrder, widgets: s.widgets.map(w => ({...w}))}))
+      sections: (r.sections ?? []).map(s => ({title: s.title, sectionOrder: s.sectionOrder, widgets: s.widgets.map(w => ({...w}))})),
+      visibility: r.visibility ?? 'ORGANIZATION', sharedWithUserIds: r.sharedWithUserIds ?? [], editable: r.editable ?? true
     });
   }
 

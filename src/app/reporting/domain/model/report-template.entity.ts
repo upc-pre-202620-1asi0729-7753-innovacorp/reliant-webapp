@@ -59,6 +59,8 @@ export function isFullWidth(widget: ReportWidget): boolean {
   return widget.width === 'full' || widget.viewType === 'trend' || widget.viewType === 'table';
 }
 
+export type TemplateVisibility = 'PRIVATE' | 'ORGANIZATION' | 'SHARED';
+
 /** A customizable report layout: branding, page setup and ordered sections of widgets. */
 export class ReportTemplate implements BaseEntity {
   id: number;
@@ -77,11 +79,14 @@ export class ReportTemplate implements BaseEntity {
   defaultForKind: boolean;
   status: TemplateStatus;
   sections: ReportSection[];
+  visibility: TemplateVisibility;
+  sharedWithUserIds: number[];
+  editable: boolean;
 
   constructor(props: {
     id: number; organizationId: number; ownerUserId: number; name: string; description: string; reportKind: ReportKind; primaryColor: string;
     secondaryColor: string; headerText: string; footerText: string; pageSize: PageSize; orientation: PageOrientation; showSignatureBlock: boolean;
-    defaultForKind: boolean; status: TemplateStatus; sections: ReportSection[];
+    defaultForKind: boolean; status: TemplateStatus; sections: ReportSection[]; visibility?: TemplateVisibility; sharedWithUserIds?: number[]; editable?: boolean;
   }) {
     this.id = props.id;
     this.organizationId = props.organizationId;
@@ -99,6 +104,9 @@ export class ReportTemplate implements BaseEntity {
     this.defaultForKind = props.defaultForKind;
     this.status = props.status;
     this.sections = props.sections;
+    this.visibility = props.visibility ?? 'ORGANIZATION';
+    this.sharedWithUserIds = props.sharedWithUserIds ?? [];
+    this.editable = props.editable ?? true;
   }
 
   get orderedSections(): ReportSection[] {

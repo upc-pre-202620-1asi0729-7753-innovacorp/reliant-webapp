@@ -1,7 +1,7 @@
 import {computed, inject, Injectable, Signal, signal} from '@angular/core';
 import {Observable, retry} from 'rxjs';
 import {ReportingApi} from '../infrastructure/reporting-api';
-import {ReportKind, ReportTemplate, TemplateStatus} from '../domain/model/report-template.entity';
+import {ReportKind, ReportTemplate, TemplateStatus, TemplateVisibility} from '../domain/model/report-template.entity';
 import {GeneratedReport} from '../domain/model/generated-report.entity';
 import {IamStore} from '../../iam/application/iam.store';
 
@@ -15,6 +15,10 @@ export class ReportingStore {
   readonly activeTemplates = computed(() => this.templates().filter(t => t.isActive));
   readonly #templatesLoadedSignal = signal(false);
   readonly templatesLoaded = this.#templatesLoadedSignal.asReadonly();
+
+  /** Reports of the component being viewed (asset owners and suppliers), loaded on demand. */
+  readonly #componentReportsSignal = signal<GeneratedReport[]>([]);
+  readonly componentReports = this.#componentReportsSignal.asReadonly();
 
   readonly #reportsSignal = signal<GeneratedReport[]>([]);
   readonly generatedReports = this.#reportsSignal.asReadonly();
@@ -95,6 +99,19 @@ export class ReportingStore {
       this.#templatesSignal.update(list => this.#clearDefault(list, updated).map(t => t.id === updated.id ? updated : t));
       onDone?.(updated);
     }, 'Failed to update report template');
+  }
+
+  shareTemplate(id: number, visibility: TemplateVisibility, sharedWithUserIds: number[]): void {
+    this.#run(this.#api.shareTemplate(id, visibility, sharedWithUserIds), saved =>
+      this.#templatesSignal.update(list => list.map(t => t.id === saved.id ? saved : t)), 'Failed to share template');
+  }
+
+  loadComponentReports(componentId: number): void {
+    this.#componentReportsSignal.set([]);
+    this.#api.getGeneratedReportsByComponentId(componentId).subscribe({
+      next: reports => this.#componentReportsSignal.set(reports),
+      error: err => this.#errorSignal.set(this.#formatError(err, 'Failed to load the reports of the component'))
+    });
   }
 
   changeTemplateStatus(id: number, status: TemplateStatus): void {

@@ -1,0 +1,31 @@
+<h2 mat-dialog-title>{{ 'sharing.title' | translate }} · {{ template.name }}</h2>
+<mat-dialog-content [formGroup]="form">
+  <mat-radio-group formControlName="visibility" class="options">
+    @for (v of visibilities; track v) {
+      <mat-radio-button [value]="v">
+        <strong>{{ ('sharing.visibility-option.' + v) | translate }}</strong>
+        <div class="hint">{{ ('sharing.visibility-hint.' + v) | translate }}</div>
+      </mat-radio-button>
+    }
+  </mat-radio-group>
+  @if (form.controls.visibility.value === 'SHARED') {
+    @if (colleagues().length > 0) {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'sharing.users' | translate }}</mat-label>
+        <mat-select formControlName="sharedWithUserIds" multiple>
+          @for (u of colleagues(); track u.id) { <mat-option [value]="u.id">{{ u.fullName }} · {{ u.email }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+    } @else {
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'sharing.user-ids' | translate }}</mat-label>
+        <input matInput formControlName="typedIds" placeholder="4, 7">
+        <mat-hint>{{ 'sharing.user-ids-hint' | translate }}</mat-hint>
+      </mat-form-field>
+    }
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">{{ 'sharing.cancel' | translate }}</button>
+  <button mat-raised-button color="primary" (click)="confirm()">{{ 'sharing.save' | translate }}</button>
+</mat-dialog-actions>

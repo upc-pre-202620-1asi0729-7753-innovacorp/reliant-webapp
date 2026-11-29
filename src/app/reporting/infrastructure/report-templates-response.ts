@@ -1,5 +1,5 @@
 import {BaseResource, BaseResponse} from '../../shared/infrastructure/base-response';
-import {PageOrientation, PageSize, ReportKind, ReportSection, TemplateStatus} from '../domain/model/report-template.entity';
+import {PageOrientation, PageSize, ReportKind, ReportSection, TemplateStatus, TemplateVisibility} from '../domain/model/report-template.entity';
 
 export interface ReportTemplatesResponse extends BaseResponse { reportTemplates: ReportTemplateResource[]; }
 
@@ -20,4 +20,7 @@ export interface ReportTemplateResource extends BaseResource {
   defaultForKind: boolean;
   status: TemplateStatus;
   sections: ReportSection[];
+  visibility?: TemplateVisibility;
+  sharedWithUserIds?: number[];
+  editable?: boolean;
 }

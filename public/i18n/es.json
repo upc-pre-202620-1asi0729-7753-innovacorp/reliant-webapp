@@ -1063,7 +1063,14 @@
     "hourmeter-at-entry": "Horómetro al ingreso",
     "sessions": "Sesiones de rociado",
     "field-returns": "Retornos de campo",
-    "no-field-returns": "No hay retornos de campo registrados."
+    "no-field-returns": "No hay retornos de campo registrados.",
+    "certificates": "Certificados y reportes",
+    "no-certificates": "Aún no se han generado certificados ni reportes de sesión para este componente.",
+    "generated-at": "Generado",
+    "report-kind": "Tipo",
+    "file": "Archivo",
+    "subject": "Sujeto",
+    "certificates-hint": "El PDF se produce del lado del proveedor al generar el reporte; este registro evidencia qué certificados existen para el componente."
   },
   "field-return": {
     "title": "Registrar retorno de campo",
@@ -1122,5 +1129,25 @@
     "cases": "Casos",
     "last": "Último caso",
     "recurring": "Recurrente"
+  },
+  "sharing": {
+    "title": "Compartir plantilla",
+    "share": "Compartir",
+    "owner": "Dueño",
+    "users": "Usuarios",
+    "user-ids": "Ids de usuario (separados por coma)",
+    "user-ids-hint": "Pide los ids a tu administrador en Usuarios.",
+    "visibility-option": {
+      "PRIVATE": "Privada",
+      "ORGANIZATION": "Organización",
+      "SHARED": "Compartida"
+    },
+    "visibility-hint": {
+      "PRIVATE": "Solo tú puedes verla y generar reportes con ella.",
+      "ORGANIZATION": "Toda tu organización puede usarla; solo tú puedes editarla.",
+      "SHARED": "Solo los usuarios que elijas (y tú) pueden usarla."
+    },
+    "cancel": "Cancelar",
+    "save": "Guardar"
   }
 }

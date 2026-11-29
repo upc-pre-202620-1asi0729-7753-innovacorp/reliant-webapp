@@ -1,7 +1,7 @@
 import {Injectable} from '@angular/core';
 import {Observable} from 'rxjs';
 import {BaseApi} from '../../shared/infrastructure/base-api';
-import {ReportTemplate, TemplateStatus} from '../domain/model/report-template.entity';
+import {ReportTemplate, TemplateStatus, TemplateVisibility} from '../domain/model/report-template.entity';
 import {GeneratedReport} from '../domain/model/generated-report.entity';
 import {ReportTemplatesApiEndpoint} from './report-templates-api-endpoint';
 import {GeneratedReportsApiEndpoint} from './generated-reports-api-endpoint';
@@ -26,6 +26,14 @@ export class ReportingApi extends BaseApi {
 
   changeTemplateStatus(id: number, status: TemplateStatus): Observable<ReportTemplate> {
     return this.#templatesEndpoint.changeStatus(id, status);
+  }
+
+  shareTemplate(id: number, visibility: TemplateVisibility, sharedWithUserIds: number[]): Observable<ReportTemplate> {
+    return this.#templatesEndpoint.share(id, visibility, sharedWithUserIds);
+  }
+
+  getGeneratedReportsByComponentId(componentId: number): Observable<GeneratedReport[]> {
+    return this.#reportsEndpoint.getByComponentId(componentId);
   }
 
   getGeneratedReports(): Observable<GeneratedReport[]> {
