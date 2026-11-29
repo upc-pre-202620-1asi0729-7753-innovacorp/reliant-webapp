@@ -500,6 +500,11 @@
     "choose": "Elegir un plan",
     "change-plan": "Cambiar de plan",
     "trial-hint": "Las organizaciones nuevas empiezan con una prueba de 30 días del plan de su segmento. Elegir otro plan reemplaza la suscripción actual.",
+    "banner": {
+      "plan": "Tu organización está en el plan {{ plan }}",
+      "until": "vigente hasta el {{ date }}",
+      "manage": "Gestionar suscripción"
+    },
     "status-option": {
       "ACTIVE": "Activa",
       "EXPIRED": "Vencida",

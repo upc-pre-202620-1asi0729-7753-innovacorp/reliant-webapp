@@ -7,6 +7,7 @@ import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { FooterContent } from '../footer-content/footer-content';
 import { AuthenticationSection } from '../../../../iam/presentation/components/authentication-section/authentication-section';
 import { IamStore } from '../../../../iam/application/iam.store';
+import { SubscriptionBanner } from '../../../../billing/presentation/components/subscription-banner/subscription-banner';
 
 interface NavOption {
   link: string;
@@ -32,6 +33,7 @@ interface NavGroup {
     LanguageSwitcher,
     FooterContent,
     AuthenticationSection,
+    SubscriptionBanner,
   ],
   templateUrl: './layout.html',
   styleUrl: './layout.css',
