@@ -17,7 +17,8 @@
     "generated-reports": "Reportes generados",
     "alerts": "Alertas",
     "preferences": "Preferencias",
-    "pcr-compliance": "Cumplimiento PCR"
+    "pcr-compliance": "Cumplimiento PCR",
+    "fault-frequency": "Frecuencia de fallas"
   },
   "home": {
     "title": "Bienvenido a Reliant",
@@ -675,7 +676,10 @@
       "open": "Abierto",
       "acknowledged": "Reconocido",
       "resolved": "Resuelto"
-    }
+    },
+    "kpi-recurring": "Patrones recurrentes (abiertos)",
+    "frequency-report": "Reporte de frecuencia",
+    "recurring": "recurrente · {{count}} en {{days}} días"
   },
   "fault-case": {
     "back": "Volver a casos de falla",
@@ -1099,5 +1103,24 @@
     "not-evaluable": "No evaluables",
     "compliance": "Cumplimiento",
     "average-life": "Vida promedio en servicio"
+  },
+  "fault-frequency": {
+    "title": "Frecuencia de fallas",
+    "subtitle": "Con qué frecuencia cada parámetro sale de sus bandas por sistema HVOF, y los patrones que se repiten",
+    "recurring-title": "Patrones recurrentes",
+    "days": "Periodo (días)",
+    "threshold": "Umbral (casos)",
+    "search": "Buscar",
+    "no-patterns": "No hay patrones recurrentes en el periodo. La plataforma genera una alerta cuando un patrón alcanza el umbral.",
+    "cases-in": "casos en",
+    "days-lower": "días",
+    "open": "abiertos",
+    "frequency-title": "Frecuencia por sistema, parámetro y banda",
+    "total": "casos en el rango",
+    "empty": "No hay casos de falla en el rango seleccionado.",
+    "chart": "Casos por sistema · parámetro · banda",
+    "cases": "Casos",
+    "last": "Último caso",
+    "recurring": "Recurrente"
   }
 }

@@ -6,3 +6,4 @@ table { width: 100%; }
 .pill.status-acknowledged { background: var(--reliant-warn-bg); color: var(--reliant-orange-dark); }
 .pill.status-resolved { background: var(--reliant-ok-bg); color: var(--reliant-ok); }
 .kpi a.hint { text-decoration: none; }
+.recurring { margin-left: 6px; }

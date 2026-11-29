@@ -111,6 +111,7 @@ export class Layout {
         options: [
           { link: '/reporting/templates', label: 'option.report-templates', icon: 'dashboard_customize', visible: supplier },
           { link: '/reporting/generated', label: 'option.generated-reports', icon: 'picture_as_pdf', visible: supplier },
+          { link: '/fault-diagnosis/fault-cases/frequency', label: 'option.fault-frequency', icon: 'bar_chart', visible: supplier },
         ],
       },
       {

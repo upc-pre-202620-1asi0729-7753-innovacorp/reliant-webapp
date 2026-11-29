@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { BaseApi } from '../../shared/infrastructure/base-api';
-import { FaultCase } from '../domain/model/fault-case.entity';
+import { FaultCase, FaultFrequencyEntry } from '../domain/model/fault-case.entity';
 import { FaultRule } from '../domain/model/fault-rule.entity';
 import { FaultCasesApiEndpoint } from './fault-cases-api-endpoint';
 import { FaultRulesApiEndpoint } from './fault-rules-api-endpoint';
@@ -25,6 +25,14 @@ export class FaultDiagnosisApi extends BaseApi {
 
   resolveFaultCase(id: number, resolutionNotes: string): Observable<FaultCase> {
     return this.#casesEndpoint.resolve(id, resolutionNotes);
+  }
+
+  getFaultFrequency(from?: number | null, to?: number | null): Observable<FaultFrequencyEntry[]> {
+    return this.#casesEndpoint.getFrequency(from, to);
+  }
+
+  getRecurringPatterns(days?: number, threshold?: number): Observable<FaultFrequencyEntry[]> {
+    return this.#casesEndpoint.getRecurringPatterns(days, threshold);
   }
 
   getFaultRules(): Observable<FaultRule[]> {

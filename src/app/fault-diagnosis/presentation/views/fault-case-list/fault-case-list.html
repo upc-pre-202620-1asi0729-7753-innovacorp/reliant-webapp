@@ -33,10 +33,10 @@
       <span class="label">{{ 'fault-cases.kpi-resolved' | translate }}</span>
       <span class="value">{{ store.faultCases().length - store.openCount() }}</span>
     </div>
-    <div class="card kpi">
-      <span class="label">{{ 'fault-cases.kpi-rules' | translate }}</span>
-      <span class="value">{{ store.faultRules().length }}</span>
-      <a class="hint" routerLink="/fault-diagnosis/fault-rules">{{ 'fault-cases.manage-rules' | translate }}</a>
+    <div class="card kpi" [class.dark]="store.recurringCount() > 0">
+      <span class="label">{{ 'fault-cases.kpi-recurring' | translate }}</span>
+      <span class="value">{{ store.recurringCount() }}</span>
+      <a class="hint" routerLink="/fault-diagnosis/fault-cases/frequency">{{ 'fault-cases.frequency-report' | translate }}</a>
     </div>
   </div>
 
@@ -58,7 +58,10 @@
       </ng-container>
       <ng-container matColumnDef="parameter">
         <th mat-header-cell *matHeaderCellDef>{{ 'fault-cases.parameter' | translate }}</th>
-        <td mat-cell *matCellDef="let c">{{ ('parameter.' + c.parameter) | translate }}</td>
+        <td mat-cell *matCellDef="let c">
+          {{ ('parameter.' + c.parameter) | translate }}
+          @if (c.recurring) { <span class="pill shutdown recurring"><mat-icon inline>repeat</mat-icon> {{ 'fault-cases.recurring' | translate: {count: c.occurrencesInPeriod, days: c.recurrencePeriodDays} }}</span> }
+        </td>
       </ng-container>
       <ng-container matColumnDef="band">
         <th mat-header-cell *matHeaderCellDef>{{ 'fault-cases.band' | translate }}</th>
