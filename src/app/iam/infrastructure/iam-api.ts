@@ -11,6 +11,8 @@ import {User} from '../domain/model/user.entity';
 import {Role} from '../domain/model/role.entity';
 import {UsersApiEndpoint} from './users-api-endpoint';
 import {RolesApiEndpoint} from './roles-api-endpoint';
+import {UserPreferencesApiEndpoint} from './user-preferences-api-endpoint';
+import {UserPreferences} from '../domain/model/user-preferences.entity';
 
 @Injectable({providedIn: 'root'})
 export class IamApi extends BaseApi {
@@ -18,6 +20,7 @@ export class IamApi extends BaseApi {
   readonly #signInEndpoint = inject(SIGN_IN_PORT);
   readonly #usersEndpoint = new UsersApiEndpoint(this.http);
   readonly #rolesEndpoint = new RolesApiEndpoint(this.http);
+  readonly #preferencesEndpoint = new UserPreferencesApiEndpoint(this.http);
 
   signUp(signUpCommand: SignUpCommand): Observable<SignUpResource> {
     return this.#signUpEndpoint.signUp(signUpCommand);
@@ -37,5 +40,13 @@ export class IamApi extends BaseApi {
 
   updateUserRoles(userId: number, roleIds: number[]): Observable<User> {
     return this.#usersEndpoint.assignRoles(userId, roleIds);
+  }
+
+  getPreferences(): Observable<UserPreferences> {
+    return this.#preferencesEndpoint.get();
+  }
+
+  updatePreferences(preferences: UserPreferences): Observable<UserPreferences> {
+    return this.#preferencesEndpoint.update(preferences);
   }
 }

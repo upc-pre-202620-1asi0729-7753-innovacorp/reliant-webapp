@@ -13,6 +13,7 @@ const faultDiagnosisRoutes = () => import('./fault-diagnosis/presentation/fault-
 const reportingRoutes = () => import('./reporting/presentation/reporting.routes').then(m => m.reportingRoutes);
 const iamRoutes = () => import('./iam/presentation/iam.routes').then(m => m.iamRoutes);
 const billingRoutes = () => import('./billing/presentation/billing.routes').then(m => m.billingRoutes);
+const notificationsRoutes = () => import('./notifications/presentation/notifications.routes').then(m => m.notificationsRoutes);
 
 export const routes: Routes = [
   { path: 'home',               component:     Home,                    title: `${baseTitle} - Home`,  canActivate: [iamGuard] },
@@ -25,6 +26,7 @@ export const routes: Routes = [
   { path: 'reporting',          loadChildren:  reportingRoutes,         canActivate: [supplierGuard] },
   { path: 'iam',                loadChildren:  iamRoutes },
   { path: 'billing',            loadChildren:  billingRoutes,           canActivate: [iamGuard] },
+  { path: 'notifications',      loadChildren:  notificationsRoutes,     canActivate: [iamGuard] },
   { path: '',                   redirectTo:    '/home', pathMatch: 'full' },
   { path: '**',                 loadComponent: pageNotFound,            title: `${baseTitle} - Page Not Found` },
 ];
