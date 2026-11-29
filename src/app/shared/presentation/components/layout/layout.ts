@@ -7,6 +7,7 @@ import { LanguageSwitcher } from '../language-switcher/language-switcher';
 import { FooterContent } from '../footer-content/footer-content';
 import { AuthenticationSection } from '../../../../iam/presentation/components/authentication-section/authentication-section';
 import { IamStore } from '../../../../iam/application/iam.store';
+import { SubscriptionBanner } from '../../../../billing/presentation/components/subscription-banner/subscription-banner';
 
 interface NavOption {
   link: string;
@@ -32,6 +33,7 @@ interface NavGroup {
     LanguageSwitcher,
     FooterContent,
     AuthenticationSection,
+    SubscriptionBanner,
   ],
   templateUrl: './layout.html',
   styleUrl: './layout.css',
@@ -110,6 +112,8 @@ export class Layout {
       {
         label: 'nav.group.account',
         options: [
+          { link: '/billing/subscription', label: 'option.subscription', icon: 'card_membership', visible: admin },
+          { link: '/billing/plans', label: 'option.plans', icon: 'workspace_premium', visible: admin },
           { link: '/iam/users', label: 'option.users', icon: 'group', visible: admin },
           { link: '/fault-diagnosis/fault-rules', label: 'option.fault-rules', icon: 'rule', visible: supplier && admin },
           { link: '/about', label: 'option.about', icon: 'info', visible: true },

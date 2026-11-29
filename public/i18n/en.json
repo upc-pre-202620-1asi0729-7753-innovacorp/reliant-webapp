@@ -9,6 +9,7 @@
     "about": "About Us",
     "users": "Users",
     "subscription": "Subscription",
+    "plans": "Plans",
     "fault-cases": "Fault Cases",
     "fault-rules": "Fault Rules",
     "quick-start": "Quick start",
@@ -497,6 +498,13 @@
     "expiring-soon": "Expiring soon",
     "none": "Your organization has no active subscription yet.",
     "choose": "Choose a plan",
+    "change-plan": "Change plan",
+    "trial-hint": "New organizations start with a 30-day trial of the plan for their segment. Choosing another plan replaces the current subscription.",
+    "banner": {
+      "plan": "Your organization is on the {{ plan }} plan",
+      "until": "valid until {{ date }}",
+      "manage": "Manage subscription"
+    },
     "status-option": {
       "ACTIVE": "Active",
       "EXPIRED": "Expired",
