@@ -322,7 +322,9 @@
       "DRAFT": "Draft",
       "ACTIVE": "Active",
       "RETIRED": "Retired"
-    }
+    },
+    "derived": "Derived",
+    "derived-edit": "Derived parameters"
   },
   "recipe": {
     "new-title": "New Recipe",
@@ -1002,5 +1004,19 @@
       "MAPPED": "Mapped",
       "IGNORED": "Ignored"
     }
+  },
+  "derived": {
+    "title": "Derived parameters",
+    "hint": "Computed by the platform from two measured parameters of this recipe on every telemetry batch, e.g. oxygen_fuel_ratio = oxygen_flow / fuel_flow. Only draft recipes can change them.",
+    "name": "Name (snake_case)",
+    "left": "Left operand",
+    "operator": "Operator",
+    "right": "Right operand",
+    "unit": "Unit",
+    "remove": "Remove",
+    "empty": "No derived parameters defined.",
+    "add": "Add derived parameter",
+    "cancel": "Cancel",
+    "save": "Save"
   }
 }

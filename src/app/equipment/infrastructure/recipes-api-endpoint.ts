@@ -1,5 +1,5 @@
 import {BaseApiEndpoint} from '../../shared/infrastructure/base-api-endpoint';
-import {Recipe} from '../domain/model/recipe.entity';
+import {DerivedParameter, Recipe} from '../domain/model/recipe.entity';
 import {RecipeResource, RecipesResponse} from './recipes-response';
 import {RecipeAssembler} from './recipe-assembler';
 import {HttpClient} from '@angular/common/http';
@@ -17,6 +17,14 @@ export class RecipesApiEndpoint extends BaseApiEndpoint<Recipe, RecipeResource, 
     return this.http.patch<RecipeResource>(`${this.endpointUrl}/${recipeId}/publication`, {}).pipe(
       map(resource => this.assembler.toEntityFromResource(resource)),
       catchError(this.handleError('Failed to publish recipe'))
+    );
+  }
+
+  /** PUT /recipes/{id}/derived-parameters replaces the derived parameters of a DRAFT recipe (US55). */
+  defineDerivedParameters(recipeId: number, derivedParameters: DerivedParameter[]): Observable<Recipe> {
+    return this.http.put<RecipeResource>(`${this.endpointUrl}/${recipeId}/derived-parameters`, {derivedParameters}).pipe(
+      map(resource => this.assembler.toEntityFromResource(resource)),
+      catchError(this.handleError('Failed to define derived parameters'))
     );
   }
 }

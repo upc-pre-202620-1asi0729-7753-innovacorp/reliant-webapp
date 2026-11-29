@@ -4,7 +4,7 @@ import {HvofSystem, HvofSystemStatus} from '../domain/model/hvof-system.entity';
 import {Controller} from '../domain/model/controller.entity';
 import {EquipmentApi} from '../infrastructure/equipment-api';
 import {HvofSubsystem} from '../domain/model/hvof-subsystem.entity';
-import {Recipe} from '../domain/model/recipe.entity';
+import {DerivedParameter, Recipe} from '../domain/model/recipe.entity';
 import {ControllerTag, ImportedTag, TagMapping} from '../domain/model/controller-tag.entity';
 import {IamStore} from '../../iam/application/iam.store';
 
@@ -188,6 +188,11 @@ export class EquipmentStore {
   addRecipe(recipe: Recipe): void {
     this.#run(this.#api.createRecipe(recipe), created =>
       this.#recipesSignal.update(list => [...list, created]), 'Failed to create recipe');
+  }
+
+  defineDerivedParameters(recipeId: number, derivedParameters: DerivedParameter[]): void {
+    this.#run(this.#api.defineDerivedParameters(recipeId, derivedParameters), updated =>
+      this.#recipesSignal.update(list => list.map(r => r.id === updated.id ? updated : r)), 'Failed to define derived parameters');
   }
 
   publishRecipe(id: number): void {

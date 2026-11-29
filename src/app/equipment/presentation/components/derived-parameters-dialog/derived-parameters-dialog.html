@@ -1,0 +1,41 @@
+<h2 mat-dialog-title>{{ 'derived.title' | translate }} · {{ recipe.name }}</h2>
+<mat-dialog-content>
+  <p class="hint">{{ 'derived.hint' | translate }}</p>
+  @for (row of rows.controls; track $index) {
+    <div class="row" [formGroup]="row">
+      <mat-form-field appearance="outline" class="name">
+        <mat-label>{{ 'derived.name' | translate }}</mat-label>
+        <input matInput formControlName="name" placeholder="oxygen_fuel_ratio">
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'derived.left' | translate }}</mat-label>
+        <mat-select formControlName="leftParameter">
+          @for (p of measured; track p) { <mat-option [value]="p">{{ p }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="operator">
+        <mat-label>{{ 'derived.operator' | translate }}</mat-label>
+        <mat-select formControlName="operator">
+          @for (o of operators; track o) { <mat-option [value]="o">{{ o }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'derived.right' | translate }}</mat-label>
+        <mat-select formControlName="rightParameter">
+          @for (p of measured; track p) { <mat-option [value]="p">{{ p }}</mat-option> }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="unit">
+        <mat-label>{{ 'derived.unit' | translate }}</mat-label>
+        <input matInput formControlName="unitSymbol">
+      </mat-form-field>
+      <button mat-icon-button type="button" (click)="remove($index)" [attr.aria-label]="'derived.remove' | translate"><mat-icon>delete</mat-icon></button>
+    </div>
+  }
+  @if (rows.length === 0) { <p class="hint">{{ 'derived.empty' | translate }}</p> }
+  <button mat-stroked-button type="button" (click)="add()" [disabled]="measured.length === 0"><mat-icon>add</mat-icon> {{ 'derived.add' | translate }}</button>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">{{ 'derived.cancel' | translate }}</button>
+  <button mat-raised-button color="primary" (click)="save()" [disabled]="rows.invalid">{{ 'derived.save' | translate }}</button>
+</mat-dialog-actions>

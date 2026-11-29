@@ -111,11 +111,19 @@
                 <th mat-header-cell *matHeaderCellDef>{{ 'recipes.parameters' | translate }}</th>
                 <td mat-cell *matCellDef="let r">{{ r.parameters.length }}</td>
               </ng-container>
+              <ng-container matColumnDef="derived">
+                <th mat-header-cell *matHeaderCellDef>{{ 'recipes.derived' | translate }}</th>
+                <td mat-cell *matCellDef="let r">
+                  @for (d of r.derivedParameters; track d.name) { <span class="pill" [matTooltip]="d.leftParameter + ' ' + d.operator + ' ' + d.rightParameter">{{ d.name }}</span> }
+                  @if (r.derivedParameters.length === 0) { <span class="muted">—</span> }
+                </td>
+              </ng-container>
               <ng-container matColumnDef="actions">
                 <th mat-header-cell *matHeaderCellDef>{{ 'recipes.actions' | translate }}</th>
                 <td mat-cell *matCellDef="let r">
                   @if (r.status === 'DRAFT') {
-                    <button mat-icon-button aria-label="{{ 'recipes.publish' | translate }}" (click)="publishRecipe(r.id)"><mat-icon>publish</mat-icon></button>
+                    <button mat-icon-button [matTooltip]="'recipes.derived-edit' | translate" (click)="editDerivedParameters(r)"><mat-icon>functions</mat-icon></button>
+                    <button mat-icon-button [matTooltip]="'recipes.publish' | translate" (click)="publishRecipe(r.id)"><mat-icon>publish</mat-icon></button>
                   }
                 </td>
               </ng-container>
