@@ -5,3 +5,8 @@
 .mat-table {
   width: 100%;
 }
+
+.pill.neutral {
+  background: rgba(6, 12, 31, 0.08);
+  color: var(--reliant-navy, #060C1F);
+}
