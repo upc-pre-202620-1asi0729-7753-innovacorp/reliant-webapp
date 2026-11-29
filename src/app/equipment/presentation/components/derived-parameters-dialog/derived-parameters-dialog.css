@@ -1,0 +1,6 @@
+.hint { color: var(--reliant-muted); font-size: 13px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row mat-form-field { width: 150px; }
+.row .name { width: 190px; }
+.row .operator { width: 90px; }
+.row .unit { width: 90px; }

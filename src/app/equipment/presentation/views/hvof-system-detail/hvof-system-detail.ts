@@ -4,6 +4,10 @@ import {toSignal} from '@angular/core/rxjs-interop';
 import {map} from 'rxjs';
 import {MatTabsModule} from '@angular/material/tabs';
 import {MatMenuModule} from '@angular/material/menu';
+import {MatDialog} from '@angular/material/dialog';
+import {MatTooltipModule} from '@angular/material/tooltip';
+import {DerivedParametersDialog} from '../../components/derived-parameters-dialog/derived-parameters-dialog';
+import {DerivedParameter, Recipe} from '../../../domain/model/recipe.entity';
 import {HvofSystemStatus} from '../../../domain/model/hvof-system.entity';
 import {MatTableModule} from '@angular/material/table';
 import {MatButtonModule} from '@angular/material/button';
@@ -21,7 +25,7 @@ import {MatExpansionModule} from '@angular/material/expansion';
 
 @Component({
   selector: 'app-hvof-system-detail',
-  imports: [MatTabsModule, MatMenuModule, MatTableModule, MatButtonModule, MatIconModule, MatChipsModule, TranslatePipe, MatAccordion, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle, MatExpansionPanelDescription],
+  imports: [MatTabsModule, MatMenuModule, MatTooltipModule, MatTableModule, MatButtonModule, MatIconModule, MatChipsModule, TranslatePipe, MatAccordion, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelTitle, MatExpansionPanelDescription],
   templateUrl: './hvof-system-detail.html',
   styleUrl: './hvof-system-detail.css'
 })
@@ -29,6 +33,7 @@ export class HvofSystemDetail {
   readonly store = inject(EquipmentStore);
   #route = inject(ActivatedRoute);
   #router = inject(Router);
+  #dialog = inject(MatDialog);
 
   readonly systemId = toSignal(this.#route.params.pipe(map(p => +p['id'])), {initialValue: 0});
   readonly system = computed(() => this.store.getHvofSystemById(this.systemId())());
@@ -39,12 +44,19 @@ export class HvofSystemDetail {
   readonly statuses: HvofSystemStatus[] = ['ACTIVE', 'MAINTENANCE', 'OUT_OF_SERVICE'];
 
   readonly recipes = computed(() => this.store.recipesOf(this.systemId())());
-  recipeColumns = ['recipeNumber', 'name', 'powderSpecification', 'status', 'parameters', 'actions'];
+  recipeColumns = ['recipeNumber', 'name', 'powderSpecification', 'status', 'parameters', 'derived', 'actions'];
 
   newRecipe() {
     this.#router.navigate(['equipment/hvof-systems', this.systemId(), 'recipes', 'new']).then();
   }
 
+
+  editDerivedParameters(recipe: Recipe) {
+    this.#dialog.open(DerivedParametersDialog, {data: recipe, width: '860px', maxWidth: '95vw'}).afterClosed()
+      .subscribe((derived: DerivedParameter[] | undefined) => {
+        if (derived) this.store.defineDerivedParameters(recipe.id, derived);
+      });
+  }
 
   publishRecipe(recipeId: number) {
     this.store.publishRecipe(recipeId);

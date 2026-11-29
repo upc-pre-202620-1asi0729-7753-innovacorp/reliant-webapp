@@ -10,7 +10,7 @@ export class RecipeAssembler implements BaseAssembler<Recipe, RecipeResource, Re
     return new Recipe({
       id: r.id, hvofSystemId: r.hvofSystemId, recipeNumber: r.recipeNumber, name: r.name,
       powderSpecification: r.powderSpecification, status: r.status,
-      applicabilities: r.applicabilities ?? [], parameters: r.parameters ?? []
+      applicabilities: r.applicabilities ?? [], parameters: r.parameters ?? [], derivedParameters: r.derivedParameters ?? []
     });
   }
   toResourceFromEntity(e: Recipe): RecipeResource {

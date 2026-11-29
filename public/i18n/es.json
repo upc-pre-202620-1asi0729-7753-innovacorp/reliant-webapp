@@ -322,7 +322,9 @@
       "DRAFT": "Borrador",
       "ACTIVE": "Activa",
       "RETIRED": "Retirada"
-    }
+    },
+    "derived": "Derivados",
+    "derived-edit": "Parámetros derivados"
   },
   "recipe": {
     "new-title": "Nueva receta",
@@ -1002,5 +1004,19 @@
       "MAPPED": "Mapeado",
       "IGNORED": "Ignorado"
     }
+  },
+  "derived": {
+    "title": "Parámetros derivados",
+    "hint": "La plataforma los calcula a partir de dos parámetros medidos de esta receta en cada lote de telemetría, p. ej. oxygen_fuel_ratio = oxygen_flow / fuel_flow. Solo las recetas en borrador pueden cambiarlos.",
+    "name": "Nombre (snake_case)",
+    "left": "Operando izquierdo",
+    "operator": "Operador",
+    "right": "Operando derecho",
+    "unit": "Unidad",
+    "remove": "Quitar",
+    "empty": "No hay parámetros derivados definidos.",
+    "add": "Agregar parámetro derivado",
+    "cancel": "Cancelar",
+    "save": "Guardar"
   }
 }

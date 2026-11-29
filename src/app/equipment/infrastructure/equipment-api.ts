@@ -7,7 +7,7 @@ import {HvofSystemsApiEndpoint} from './hvof-systems-api-endpoint';
 import {ControllersApiEndpoint} from './controllers-api-endpoint';
 import {HvofSubsystemsApiEndpoint} from './hvof-subsystems-api-endpoint';
 import {HvofSubsystem} from '../domain/model/hvof-subsystem.entity';
-import {Recipe} from '../domain/model/recipe.entity';
+import {DerivedParameter, Recipe} from '../domain/model/recipe.entity';
 import {RecipesApiEndpoint} from './recipes-api-endpoint';
 import {ControllerTagsApiEndpoint} from './controller-tags-api-endpoint';
 import {ControllerTag, ImportedTag, TagMapping} from '../domain/model/controller-tag.entity';
@@ -75,5 +75,9 @@ export class EquipmentApi extends BaseApi {
 
   publishRecipe(recipeId: number): Observable<Recipe> {
     return this.#recipesEndpoint.publish(recipeId);
+  }
+
+  defineDerivedParameters(recipeId: number, derivedParameters: DerivedParameter[]): Observable<Recipe> {
+    return this.#recipesEndpoint.defineDerivedParameters(recipeId, derivedParameters);
   }
 }
