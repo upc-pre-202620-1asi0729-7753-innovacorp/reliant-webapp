@@ -13,7 +13,17 @@
         <mat-chip>{{ 'session-detail.started' | translate }}: {{ s.startedAt | date:'yyyy-MM-dd HH:mm' }}</mat-chip>
         @if (s.endedAt) { <mat-chip>{{ 'session-detail.ended' | translate }}: {{ s.endedAt | date:'yyyy-MM-dd HH:mm' }}</mat-chip> }
         <mat-chip class="status-chip status-{{ s.status }}">{{ ('spray-sessions.status-option.' + s.status) | translate }}</mat-chip>
+        @if (!s.isUnassigned) {
+          <mat-chip class="verification-{{ s.recipeVerification }}">{{ 'session-detail.verification' | translate }}: {{ ('spray-sessions.verification-option.' + s.recipeVerification) | translate }}</mat-chip>
+        }
+        @if (s.recipeApplicabilityWarning) { <mat-chip class="verification-MISMATCH">{{ 'session-detail.applicability-warning' | translate }}</mat-chip> }
+        @if (s.isSpraying) { <mat-chip class="status-chip status-active">{{ 'session-detail.spraying-since' | translate }} {{ s.currentPassStartedAt | date:'HH:mm:ss' }}</mat-chip> }
       </mat-chip-set>
+      @if (s.isUnassigned) {
+        <p class="unassigned-hint"><mat-icon>sensors</mat-icon> {{ 'session-detail.unassigned-hint' | translate }}
+          <button mat-flat-button color="primary" (click)="assign()">{{ 'spray-sessions.assign' | translate }}</button>
+        </p>
+      }
     </div>
 
     @if (store.error()) {

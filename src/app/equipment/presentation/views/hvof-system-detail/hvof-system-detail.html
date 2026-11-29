@@ -134,6 +134,11 @@
           <button mat-raised-button color="primary" (click)="newRecipe()">{{ 'recipes.new' | translate }}</button>
         </div>
       </mat-tab>
+      <mat-tab [label]="'hvof-system.tab-sessions' | translate">
+        <div class="tab-content full-width">
+          <app-system-session-history [hvofSystemId]="systemId()"/>
+        </div>
+      </mat-tab>
     </mat-tab-group>
   }
 </div>

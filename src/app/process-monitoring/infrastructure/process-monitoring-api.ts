@@ -21,6 +21,14 @@ export class ProcessMonitoringApi extends BaseApi {
     return this.#sessionsEndpoint.create(session);
   }
 
+  assignSession(id: number, recuperationId: number, recipeNumber: number): Observable<SpraySession> {
+    return this.#sessionsEndpoint.assign(id, recuperationId, recipeNumber);
+  }
+
+  getSessionsByHvofSystem(hvofSystemId: number, from?: Date | null, to?: Date | null): Observable<SpraySession[]> {
+    return this.#sessionsEndpoint.getByHvofSystem(hvofSystemId, from, to);
+  }
+
   completeSession(id: number): Observable<SpraySession> {
     return this.#sessionsEndpoint.complete(id);
   }

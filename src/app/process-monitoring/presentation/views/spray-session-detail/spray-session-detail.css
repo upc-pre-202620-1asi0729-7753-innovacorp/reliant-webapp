@@ -66,3 +66,8 @@
 .trend-header h2 { margin: 0; font-size: 1rem; }
 .status-chip.status-active { --mdc-chip-elevated-container-color: rgba(31,138,76,.15); }
 .status-chip.status-aborted { --mdc-chip-elevated-container-color: rgba(192,57,43,.15); }
+
+.status-unassigned { background: #ffedd5; color: #c2410c; }
+.verification-VERIFIED { --mdc-chip-elevated-container-color: var(--reliant-ok-bg); --mdc-chip-label-text-color: var(--reliant-ok); }
+.verification-MISMATCH { --mdc-chip-elevated-container-color: var(--reliant-fault-bg); --mdc-chip-label-text-color: var(--reliant-fault); }
+.unassigned-hint { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 12px; background: var(--reliant-warn-bg); color: var(--reliant-orange-dark); }

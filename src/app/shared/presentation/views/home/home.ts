@@ -50,7 +50,8 @@ export class Home {
     return this.equipment.getHvofSystemById(id)()?.code ?? `#${id}`;
   }
 
-  workOrder(id: number): string {
+  workOrder(id: number | null): string {
+    if (id === null) return '—';
     return this.traceability.getRecuperationById(id)()?.workOrderNumber ?? `#${id}`;
   }
 
