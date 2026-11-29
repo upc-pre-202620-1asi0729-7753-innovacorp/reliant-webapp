@@ -21,11 +21,15 @@ export class FaultCase implements BaseEntity {
   resolvedBy: number | null;
   resolvedAt: string | null;
   resolutionNotes: string | null;
+  recurring: boolean;
+  occurrencesInPeriod: number;
+  recurrencePeriodDays: number;
 
   constructor(props: {
     id: number; organizationId: number; spraySessionId: number; hvofSystemId: number; parameter: string; band: FaultBand; value: number;
     epochMillis: number; probableCause: string; recommendedAction: string; status: FaultCaseStatus; acknowledgedBy: number | null;
     acknowledgedAt: string | null; resolvedBy: number | null; resolvedAt: string | null; resolutionNotes: string | null;
+    recurring?: boolean; occurrencesInPeriod?: number; recurrencePeriodDays?: number;
   }) {
     this.id = props.id;
     this.organizationId = props.organizationId;
@@ -43,6 +47,9 @@ export class FaultCase implements BaseEntity {
     this.resolvedBy = props.resolvedBy;
     this.resolvedAt = props.resolvedAt;
     this.resolutionNotes = props.resolutionNotes;
+    this.recurring = props.recurring ?? false;
+    this.occurrencesInPeriod = props.occurrencesInPeriod ?? 0;
+    this.recurrencePeriodDays = props.recurrencePeriodDays ?? 0;
   }
 
   get detectedAt(): Date {
@@ -52,4 +59,16 @@ export class FaultCase implements BaseEntity {
   get isOpen(): boolean {
     return this.status !== 'resolved';
   }
+}
+
+/** One row of GET /fault-cases/frequency and /fault-cases/recurring-patterns (US29, US38). */
+export interface FaultFrequencyEntry {
+  hvofSystemId: number;
+  parameter: string;
+  band: FaultBand;
+  cases: number;
+  openCases: number;
+  lastEpochMillis: number;
+  recurring: boolean;
+  faultCaseIds: number[];
 }

@@ -1,7 +1,7 @@
 import { computed, inject, Injectable, Signal, signal } from '@angular/core';
 import { Observable, retry } from 'rxjs';
 import { FaultDiagnosisApi } from '../infrastructure/fault-diagnosis-api';
-import { FaultCase } from '../domain/model/fault-case.entity';
+import { FaultCase, FaultFrequencyEntry } from '../domain/model/fault-case.entity';
 import { FaultRule } from '../domain/model/fault-rule.entity';
 import { IamStore } from '../../iam/application/iam.store';
 
@@ -24,6 +24,14 @@ export class FaultDiagnosisStore {
     for (const c of this.faultCases()) counts.set(c.parameter, (counts.get(c.parameter) ?? 0) + 1);
     return counts;
   });
+
+  readonly recurringCount = computed(() => this.openCases().filter((c) => c.recurring).length);
+
+  /** Frequency report and recurring patterns, loaded on demand (US29, US38). */
+  readonly #frequencySignal = signal<FaultFrequencyEntry[]>([]);
+  readonly frequency = this.#frequencySignal.asReadonly();
+  readonly #recurringSignal = signal<FaultFrequencyEntry[]>([]);
+  readonly recurringPatterns = this.#recurringSignal.asReadonly();
 
   readonly #rulesSignal = signal<FaultRule[]>([]);
   readonly faultRules = this.#rulesSignal.asReadonly();
@@ -66,6 +74,14 @@ export class FaultDiagnosisStore {
       next: (rules) => this.#rulesSignal.set(rules),
       error: (err) => this.#errorSignal.set(this.#formatError(err, 'Failed to load fault rules')),
     });
+  }
+
+  loadFrequency(from?: number | null, to?: number | null): void {
+    this.#run(this.#api.getFaultFrequency(from, to), (entries) => this.#frequencySignal.set(entries), 'Failed to load fault frequency');
+  }
+
+  loadRecurringPatterns(days = 30, threshold = 3): void {
+    this.#run(this.#api.getRecurringPatterns(days, threshold), (entries) => this.#recurringSignal.set(entries), 'Failed to load recurring patterns');
   }
 
   getFaultCaseById(id: number): Signal<FaultCase | undefined> {

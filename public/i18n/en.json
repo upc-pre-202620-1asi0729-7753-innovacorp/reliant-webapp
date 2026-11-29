@@ -17,7 +17,8 @@
     "generated-reports": "Generated reports",
     "alerts": "Alerts",
     "preferences": "Preferences",
-    "pcr-compliance": "PCR compliance"
+    "pcr-compliance": "PCR compliance",
+    "fault-frequency": "Fault frequency"
   },
   "home": {
     "title": "Welcome to Reliant",
@@ -675,7 +676,10 @@
       "open": "Open",
       "acknowledged": "Acknowledged",
       "resolved": "Resolved"
-    }
+    },
+    "kpi-recurring": "Recurring patterns (open)",
+    "frequency-report": "Frequency report",
+    "recurring": "recurring · {{count}} in {{days}} days"
   },
   "fault-case": {
     "back": "Back to fault cases",
@@ -1099,5 +1103,24 @@
     "not-evaluable": "Not evaluable",
     "compliance": "Compliance",
     "average-life": "Average service life"
+  },
+  "fault-frequency": {
+    "title": "Fault frequency",
+    "subtitle": "How often each parameter leaves its bands per HVOF system, and the patterns that keep coming back",
+    "recurring-title": "Recurring patterns",
+    "days": "Period (days)",
+    "threshold": "Threshold (cases)",
+    "search": "Search",
+    "no-patterns": "No recurring patterns in the period. The platform raises an alert when a pattern reaches the threshold.",
+    "cases-in": "cases in",
+    "days-lower": "days",
+    "open": "open",
+    "frequency-title": "Frequency by system, parameter and band",
+    "total": "cases in the range",
+    "empty": "No fault cases in the selected range.",
+    "chart": "Cases per system · parameter · band",
+    "cases": "Cases",
+    "last": "Last case",
+    "recurring": "Recurring"
   }
 }

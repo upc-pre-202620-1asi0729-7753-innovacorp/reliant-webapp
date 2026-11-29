@@ -1,0 +1,11 @@
+.subtitle { color: var(--reliant-muted); margin-top: -6px; }
+.card { margin-bottom: 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.short { width: 140px; }
+.full-width { width: 100%; }
+.muted { color: var(--reliant-muted); font-size: 13px; }
+.error { color: var(--reliant-fault); }
+.grow { flex: 1; }
+.patterns { display: flex; flex-direction: column; gap: 8px; }
+.pattern { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: var(--reliant-warn-bg); color: var(--reliant-orange-dark); }
+.pattern.shutdown { background: var(--reliant-fault-bg); color: var(--reliant-fault); }
