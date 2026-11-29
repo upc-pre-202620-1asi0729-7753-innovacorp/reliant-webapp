@@ -184,7 +184,8 @@
     },
     "error": {
       "required": "This field is required"
-    }
+    },
+    "status-hint": "Telemetry is only accepted while the system is Active. Change the status from the chip."
   },
   "controllers": {
     "number": "#",
@@ -196,7 +197,8 @@
     "actions": "Actions",
     "new": "New Controller",
     "edit": "Edit",
-    "empty": "No controllers registered yet."
+    "empty": "No controllers registered yet.",
+    "tags": "Tags"
   },
   "controller": {
     "new-title": "New Controller",
@@ -968,5 +970,37 @@
     },
     "save": "Save preferences",
     "saved": "Preferences saved."
+  },
+  "tags": {
+    "title": "Controller tag catalog",
+    "back": "Back to the HVOF system",
+    "import-title": "Import the catalog exported from the controller",
+    "import-hint": "Paste the export as CSV (tag, data type, description) or as a JSON array. The platform normalizes the data types and proposes a role for each tag; importing again only adds the new tags.",
+    "catalog": "Catalog",
+    "import": "Import catalog",
+    "mapping-title": "Tag mapping",
+    "mapped": "mapped",
+    "empty": "No tags yet. Import the catalog to start.",
+    "tag": "Tag",
+    "type": "Data type",
+    "role": "Role",
+    "subsystem": "Subsystem",
+    "parameter": "Process parameter",
+    "unit": "Unit",
+    "status": "Status",
+    "actions": "Actions",
+    "confirm": "Confirm mapping",
+    "role-option": {
+      "ANALOG_READING": "Analog reading",
+      "STATUS_FLAG": "Status flag",
+      "RECIPE_NUMBER": "Recipe number",
+      "SPRAY_ACTIVE": "Spray active",
+      "OTHER": "Ignore"
+    },
+    "status-option": {
+      "DISCOVERED": "Discovered",
+      "MAPPED": "Mapped",
+      "IGNORED": "Ignored"
+    }
   }
 }

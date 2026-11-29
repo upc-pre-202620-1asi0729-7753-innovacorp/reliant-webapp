@@ -8,6 +8,7 @@ const hvofSystemDetail = () => import('./views/hvof-system-detail/hvof-system-de
 const controllerForm = () => import('./views/controller-form/controller-form').then(m => m.ControllerForm);
 const hvofSubsystemForm = () => import('./views/hvof-subsystem-form/hvof-subsystem-form').then(m => m.HvofSubsystemForm);
 const recipeForm = () => import('./views/recipe-form/recipe-form').then(m => m.RecipeForm);
+const controllerTagList = () => import('./views/controller-tag-list/controller-tag-list').then(m => m.ControllerTagList);
 const baseTitle = 'Reliant';
 
 export const equipmentRoutes: Routes = [
@@ -15,6 +16,7 @@ export const equipmentRoutes: Routes = [
   { path: 'hvof-systems/new',                                 loadComponent: hvofSystemForm,   title: `${baseTitle} - New HVOF System`, canActivate: [roleGuard(ROLE.ORG_ADMIN, ROLE.MAINTENANCE_SUPERVISOR, ROLE.QUALITY_ENGINEER)] },
   { path: 'hvof-systems/:id',                                 loadComponent: hvofSystemDetail, title: `${baseTitle} - HVOF System` },
   { path: 'hvof-systems/:id/controllers/new',                 loadComponent: controllerForm,   title: `${baseTitle} - New Controller`, canActivate: [roleGuard(ROLE.ORG_ADMIN, ROLE.MAINTENANCE_SUPERVISOR, ROLE.QUALITY_ENGINEER)] },
+  { path: 'hvof-systems/:id/controllers/:controllerId/tags',    loadComponent: controllerTagList, title: `${baseTitle} - Controller Tags`, canActivate: [roleGuard(ROLE.ORG_ADMIN, ROLE.MAINTENANCE_SUPERVISOR, ROLE.QUALITY_ENGINEER)] },
   { path: 'hvof-systems/:id/subsystems/new',                        loadComponent: hvofSubsystemForm, title: `${baseTitle} - New Subsystem`, canActivate: [roleGuard(ROLE.ORG_ADMIN, ROLE.MAINTENANCE_SUPERVISOR, ROLE.QUALITY_ENGINEER)] },
   { path: 'hvof-systems/:id/recipes/new',              loadComponent: recipeForm, title: `${baseTitle} - New Recipe`, canActivate: [roleGuard(ROLE.ORG_ADMIN, ROLE.QUALITY_ENGINEER)] },
 ];

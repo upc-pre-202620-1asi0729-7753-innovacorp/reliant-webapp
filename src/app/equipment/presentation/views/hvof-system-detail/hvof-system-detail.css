@@ -31,3 +31,8 @@
 .full-width {
   width: 100%;
 }
+
+.clickable { cursor: pointer; }
+.status-active { --mdc-chip-elevated-container-color: var(--reliant-ok-bg); --mdc-chip-label-text-color: var(--reliant-ok); }
+.status-off { --mdc-chip-elevated-container-color: var(--reliant-warn-bg); --mdc-chip-label-text-color: var(--reliant-orange-dark); }
+.status-hint { display: block; margin-top: 6px; font-size: 12px; color: var(--reliant-orange-dark); }
