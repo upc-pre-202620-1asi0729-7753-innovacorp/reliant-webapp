@@ -498,6 +498,8 @@
     "expiring-soon": "Expiring soon",
     "none": "Your organization has no active subscription yet.",
     "choose": "Choose a plan",
+    "change-plan": "Change plan",
+    "trial-hint": "New organizations start with a 30-day trial of the plan for their segment. Choosing another plan replaces the current subscription.",
     "status-option": {
       "ACTIVE": "Active",
       "EXPIRED": "Expired",
