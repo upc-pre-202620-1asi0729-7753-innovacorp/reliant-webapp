@@ -92,6 +92,7 @@ export class Layout {
             icon: 'apartment',
             visible: supplier,
           },
+          { link: '/traceability/pcr-compliance', label: 'option.pcr-compliance', icon: 'fact_check', visible: supplier || owner },
         ],
       },
       {

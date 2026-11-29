@@ -19,7 +19,7 @@ export const routes: Routes = [
   { path: 'home',               component:     Home,                    title: `${baseTitle} - Home`,  canActivate: [iamGuard] },
   { path: 'quick-start',        loadComponent: quickStart,              title: `${baseTitle} - Quick Start`, canActivate: [supplierGuard] },
   { path: 'about',              loadComponent: about,                   title: `${baseTitle} - About` },
-  { path: 'traceability',       loadChildren:  traceabilityRoutes,      canActivate: [supplierGuard] },
+  { path: 'traceability',       loadChildren:  traceabilityRoutes,      canActivate: [iamGuard] },
   { path: 'equipment',          loadChildren:  equipmentRoutes,         canActivate: [supplierGuard] },
   { path: 'process-monitoring', loadChildren:  processMonitoringRoutes, canActivate: [supplierGuard] },
   { path: 'fault-diagnosis',    loadChildren:  faultDiagnosisRoutes,    canActivate: [supplierGuard] },

@@ -16,7 +16,8 @@
     "report-templates": "Report templates",
     "generated-reports": "Generated reports",
     "alerts": "Alerts",
-    "preferences": "Preferences"
+    "preferences": "Preferences",
+    "pcr-compliance": "PCR compliance"
   },
   "home": {
     "title": "Welcome to Reliant",
@@ -66,7 +67,10 @@
     "status": "Status",
     "actions": "Actions",
     "new": "New Component",
-    "edit": "Edit"
+    "edit": "Edit",
+    "supplier": "Supplier",
+    "last-delivered": "Last delivered",
+    "history": "History and field returns"
   },
   "component": {
     "new-title": "New Component",
@@ -1046,5 +1050,54 @@
   "system-sessions": {
     "search": "Search",
     "empty": "No sessions of this system in the selected range."
+  },
+  "component-detail": {
+    "back": "Back to components",
+    "recuperations": "Recuperations",
+    "no-recuperations": "No recuperation orders for this component yet.",
+    "completed-at": "Completed",
+    "hourmeter-at-entry": "Hourmeter at entry",
+    "sessions": "Spray sessions",
+    "field-returns": "Field returns",
+    "no-field-returns": "No field returns registered."
+  },
+  "field-return": {
+    "title": "Register field return",
+    "register": "Register field return",
+    "needs-delivery": "The component must have a completed recuperation first.",
+    "hint": "Hours served = hourmeter at return − hourmeter at entry of the last completed recuperation, compared with the PCR target ({{target}} h).",
+    "hourmeter": "Hourmeter at return (h)",
+    "hourmeter-hint": "Must be equal or greater than the hourmeter at delivery",
+    "returned-at": "Returned on",
+    "reason": "Reason",
+    "cancel": "Cancel",
+    "confirm": "Register",
+    "hourmeters": "Hourmeter delivery → return",
+    "service-life": "Service life",
+    "pcr-target": "PCR target",
+    "outcome": "Outcome",
+    "origin-sessions": "Origin sessions",
+    "outcome-option": {
+      "ACHIEVED": "PCR achieved",
+      "PREMATURE_FAILURE": "Premature failure",
+      "NOT_EVALUABLE": "Not evaluable"
+    }
+  },
+  "pcr": {
+    "title": "PCR compliance",
+    "subtitle": "Field returns against the PCR target, grouped by supplier, machine model or component type",
+    "group-option": {
+      "SUPPLIER": "Supplier",
+      "MACHINE_MODEL": "Machine model",
+      "COMPONENT_TYPE": "Component type"
+    },
+    "search": "Search",
+    "empty": "No field returns in the selected range.",
+    "total-returned": "Returned",
+    "achieved": "PCR achieved",
+    "premature": "Premature failures",
+    "not-evaluable": "Not evaluable",
+    "compliance": "Compliance",
+    "average-life": "Average service life"
   }
 }

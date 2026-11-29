@@ -16,7 +16,8 @@
     "report-templates": "Plantillas de reporte",
     "generated-reports": "Reportes generados",
     "alerts": "Alertas",
-    "preferences": "Preferencias"
+    "preferences": "Preferencias",
+    "pcr-compliance": "Cumplimiento PCR"
   },
   "home": {
     "title": "Bienvenido a Reliant",
@@ -66,7 +67,10 @@
     "status": "Estado",
     "actions": "Acciones",
     "new": "Nuevo componente",
-    "edit": "Editar"
+    "edit": "Editar",
+    "supplier": "Proveedor",
+    "last-delivered": "Última entrega",
+    "history": "Historial y retornos de campo"
   },
   "component": {
     "new-title": "Nuevo componente",
@@ -1046,5 +1050,54 @@
   "system-sessions": {
     "search": "Buscar",
     "empty": "No hay sesiones de este sistema en el rango seleccionado."
+  },
+  "component-detail": {
+    "back": "Volver a componentes",
+    "recuperations": "Recuperaciones",
+    "no-recuperations": "Aún no hay órdenes de recuperación para este componente.",
+    "completed-at": "Completada",
+    "hourmeter-at-entry": "Horómetro al ingreso",
+    "sessions": "Sesiones de rociado",
+    "field-returns": "Retornos de campo",
+    "no-field-returns": "No hay retornos de campo registrados."
+  },
+  "field-return": {
+    "title": "Registrar retorno de campo",
+    "register": "Registrar retorno de campo",
+    "needs-delivery": "El componente debe tener primero una recuperación completada.",
+    "hint": "Horas servidas = horómetro al retorno − horómetro al ingreso de la última recuperación completada, comparadas con el PCR objetivo ({{target}} h).",
+    "hourmeter": "Horómetro al retorno (h)",
+    "hourmeter-hint": "Debe ser igual o mayor al horómetro de la entrega",
+    "returned-at": "Fecha de retorno",
+    "reason": "Motivo",
+    "cancel": "Cancelar",
+    "confirm": "Registrar",
+    "hourmeters": "Horómetro entrega → retorno",
+    "service-life": "Vida en servicio",
+    "pcr-target": "PCR objetivo",
+    "outcome": "Resultado",
+    "origin-sessions": "Sesiones de origen",
+    "outcome-option": {
+      "ACHIEVED": "PCR alcanzado",
+      "PREMATURE_FAILURE": "Falla prematura",
+      "NOT_EVALUABLE": "No evaluable"
+    }
+  },
+  "pcr": {
+    "title": "Cumplimiento PCR",
+    "subtitle": "Retornos de campo frente al PCR objetivo, agrupados por proveedor, modelo de máquina o tipo de componente",
+    "group-option": {
+      "SUPPLIER": "Proveedor",
+      "MACHINE_MODEL": "Modelo de máquina",
+      "COMPONENT_TYPE": "Tipo de componente"
+    },
+    "search": "Buscar",
+    "empty": "No hay retornos de campo en el rango seleccionado.",
+    "total-returned": "Retornados",
+    "achieved": "PCR alcanzado",
+    "premature": "Fallas prematuras",
+    "not-evaluable": "No evaluables",
+    "compliance": "Cumplimiento",
+    "average-life": "Vida promedio en servicio"
   }
 }

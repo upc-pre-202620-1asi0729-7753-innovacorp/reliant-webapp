@@ -13,6 +13,9 @@ export class RecoveredComponent implements BaseEntity {
   #customerId: number;
   #pcrTargetHours: number;
   #status: ComponentStatus;
+  #supplierOrganizationId: number | null;
+  #supplierLegalName: string | null;
+  #lastDeliveredAt: string | null;
 
   constructor(props: {
     id: number;
@@ -24,6 +27,9 @@ export class RecoveredComponent implements BaseEntity {
     customerId: number;
     pcrTargetHours: number;
     status: ComponentStatus;
+    supplierOrganizationId?: number | null;
+    supplierLegalName?: string | null;
+    lastDeliveredAt?: string | null;
   }) {
     this.#id = props.id;
     this.#serialNumber = props.serialNumber;
@@ -34,6 +40,9 @@ export class RecoveredComponent implements BaseEntity {
     this.#customerId = props.customerId;
     this.#pcrTargetHours = props.pcrTargetHours;
     this.#status = props.status;
+    this.#supplierOrganizationId = props.supplierOrganizationId ?? null;
+    this.#supplierLegalName = props.supplierLegalName ?? null;
+    this.#lastDeliveredAt = props.lastDeliveredAt ?? null;
   }
 
   get id(): number { return this.#id; }
@@ -62,4 +71,9 @@ export class RecoveredComponent implements BaseEntity {
 
   get status(): ComponentStatus { return this.#status; }
   set status(value: ComponentStatus) { this.#status = value; }
+
+  /** Filled by the platform for asset owners: which supplier recovered the component and when it was last delivered (US39). */
+  get supplierOrganizationId(): number | null { return this.#supplierOrganizationId; }
+  get supplierLegalName(): string | null { return this.#supplierLegalName; }
+  get lastDeliveredAt(): string | null { return this.#lastDeliveredAt; }
 }
