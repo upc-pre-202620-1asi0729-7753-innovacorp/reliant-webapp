@@ -15,4 +15,7 @@ export interface ComponentResource extends BaseResource {
   customerId: number;
   pcrTargetHours: number;
   status: ComponentStatus;
+  supplierOrganizationId?: number | null;
+  supplierLegalName?: string | null;
+  lastDeliveredAt?: string | null;
 }

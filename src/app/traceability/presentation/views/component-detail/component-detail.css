@@ -1,0 +1,8 @@
+.subtitle { margin-bottom: 16px; }
+.card { margin-bottom: 16px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.full-width { width: 100%; }
+.muted { color: var(--reliant-muted); }
+.error { color: var(--reliant-fault); }
+.pill { margin-right: 4px; text-decoration: none; }
+.row-premature { background: var(--reliant-fault-bg); }

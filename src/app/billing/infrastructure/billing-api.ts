@@ -15,8 +15,9 @@ export class BillingApi extends BaseApi {
     return this.#plansEndpoint.getAll();
   }
 
-  getSubscriptionsByOrganizationId(organizationId: number): Observable<Subscription[]> {
-    return this.#subscriptionsEndpoint.getAllBy({organizationId});
+  /** GET /subscriptions: the platform scopes them to the signed-in organization (no query parameter). */
+  getSubscriptions(): Observable<Subscription[]> {
+    return this.#subscriptionsEndpoint.getAll();
   }
 
   createSubscription(subscription: Subscription): Observable<Subscription> {

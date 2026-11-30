@@ -12,7 +12,8 @@ export class FaultCaseAssembler implements BaseAssembler<FaultCase, FaultCaseRes
       id: r.id, organizationId: r.organizationId, spraySessionId: r.spraySessionId, hvofSystemId: r.hvofSystemId, parameter: r.parameter,
       band: r.band, value: r.value, epochMillis: r.epochMillis, probableCause: r.probableCause, recommendedAction: r.recommendedAction,
       status: r.status, acknowledgedBy: r.acknowledgedBy ?? null, acknowledgedAt: r.acknowledgedAt ?? null,
-      resolvedBy: r.resolvedBy ?? null, resolvedAt: r.resolvedAt ?? null, resolutionNotes: r.resolutionNotes ?? null
+      resolvedBy: r.resolvedBy ?? null, resolvedAt: r.resolvedAt ?? null, resolutionNotes: r.resolutionNotes ?? null,
+      recurring: r.recurring ?? false, occurrencesInPeriod: r.occurrencesInPeriod ?? 0, recurrencePeriodDays: r.recurrencePeriodDays ?? 0
     });
   }
 

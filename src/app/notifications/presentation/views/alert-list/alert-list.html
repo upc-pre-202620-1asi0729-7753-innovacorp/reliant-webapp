@@ -1,0 +1,86 @@
+<div class="container-with-spacing">
+  <h1 class="title">{{ 'alerts.list-title' | translate }}</h1>
+  <p class="subtitle">{{ 'alerts.subtitle' | translate }}</p>
+
+  <div class="kpis">
+    <div class="card kpi"><span class="kpi-value">{{ store.pendingCount() }}</span><span>{{ 'alerts.kpi-pending' | translate }}</span></div>
+    <div class="card kpi"><span class="kpi-value critical">{{ store.criticalPendingCount() }}</span><span>{{ 'alerts.kpi-critical' | translate }}</span></div>
+    <div class="card kpi"><span class="kpi-value escalated">{{ store.escalatedCount() }}</span><span>{{ 'alerts.kpi-escalated' | translate }}</span></div>
+  </div>
+
+  <div class="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'alerts.filter-status' | translate }}</mat-label>
+      <mat-select [value]="store.statusFilter()" (valueChange)="store.statusFilter.set($event)">
+        @for (s of statuses; track s) { <mat-option [value]="s">{{ ('alerts.status-option.' + s) | translate }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'alerts.filter-severity' | translate }}</mat-label>
+      <mat-select [value]="store.severityFilter()" (valueChange)="store.severityFilter.set($event)">
+        @for (s of severities; track s) { <mat-option [value]="s">{{ ('alerts.severity-option.' + s) | translate }}</mat-option> }
+      </mat-select>
+    </mat-form-field>
+    <button mat-stroked-button (click)="store.reload()"><mat-icon>refresh</mat-icon> {{ 'alerts.refresh' | translate }}</button>
+    @if (store.lastUpdate(); as t) { <span class="muted">{{ 'alerts.last-update' | translate }} {{ t | date:'mediumTime' }}</span> }
+  </div>
+
+  @if (store.loading()) { <mat-spinner diameter="32"></mat-spinner> }
+  @if (store.error()) { <p class="error">{{ store.error() }}</p> }
+
+  @if (store.filteredAlerts().length === 0) {
+    <p class="muted">{{ 'alerts.empty' | translate }}</p>
+  } @else {
+    <table mat-table [dataSource]="store.filteredAlerts()" class="mat-elevation-z2 full-width">
+      <ng-container matColumnDef="raisedAt">
+        <th mat-header-cell *matHeaderCellDef>{{ 'alerts.raised-at' | translate }}</th>
+        <td mat-cell *matCellDef="let a">{{ a.raisedAt | date:'short' }}</td>
+      </ng-container>
+      <ng-container matColumnDef="severity">
+        <th mat-header-cell *matHeaderCellDef>{{ 'alerts.severity' | translate }}</th>
+        <td mat-cell *matCellDef="let a"><span class="pill" [class.shutdown]="a.isCritical" [class.warning]="!a.isCritical">{{ ('alerts.severity-option.' + a.severity) | translate }}</span></td>
+      </ng-container>
+      <ng-container matColumnDef="kind">
+        <th mat-header-cell *matHeaderCellDef>{{ 'alerts.kind' | translate }}</th>
+        <td mat-cell *matCellDef="let a">{{ ('alerts.kind-option.' + a.kind) | translate }}</td>
+      </ng-container>
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>{{ 'alerts.title' | translate }}</th>
+        <td mat-cell *matCellDef="let a">
+          <strong>{{ a.title }}</strong>
+          <div class="muted">{{ a.message }}</div>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>{{ 'alerts.status' | translate }}</th>
+        <td mat-cell *matCellDef="let a">
+          <span class="pill" [class.active]="a.status === 'GENERATED'" [class.interrupted]="a.status === 'ESCALATED'" [class.completed]="a.status === 'ATTENDED'">
+            {{ ('alerts.status-option.' + a.status) | translate }}
+          </span>
+          @if (a.attendedAt) { <div class="muted">{{ a.attendedAt | date:'short' }} · #{{ a.attendedByUserId }}</div> }
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>{{ 'alerts.email' | translate }}</th>
+        <td mat-cell *matCellDef="let a">
+          <mat-icon [matTooltip]="('alerts.email-option.' + a.emailDeliveryStatus) | translate: {count: a.emailRecipients}">
+            {{ a.emailDeliveryStatus === 'SENT' ? 'mark_email_read' : a.emailDeliveryStatus === 'FAILED' ? 'unsubscribe' : 'mail' }}
+          </mat-icon>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>{{ 'alerts.actions' | translate }}</th>
+        <td mat-cell *matCellDef="let a">
+          @if (a.link) {
+            <a mat-icon-button [routerLink]="a.link" [matTooltip]="'alerts.open' | translate"><mat-icon>open_in_new</mat-icon></a>
+          }
+          @if (a.isPending) {
+            <button mat-icon-button color="primary" (click)="attend(a.id)" [matTooltip]="'alerts.attend' | translate"><mat-icon>task_alt</mat-icon></button>
+          }
+        </td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns;" [class.row-critical]="row.isCritical && row.isPending"></tr>
+    </table>
+  }
+</div>

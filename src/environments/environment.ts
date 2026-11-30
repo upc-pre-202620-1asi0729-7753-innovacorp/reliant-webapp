@@ -7,6 +7,8 @@ export const environment = {
   platformProviderRolesEndpointPath: '/roles',
   platformProviderCustomersEndpointPath: '/customers',
   platformProviderComponentsEndpointPath: '/components',
+  platformProviderFieldReturnsEndpointPath: '/field-returns',
+  platformProviderPcrComplianceEndpointPath: '/pcr-compliance',
   platformProviderRecuperationsEndpointPath: '/recuperations',
   platformProviderHvofSystemsEndpointPath: '/hvof-systems',
   platformProviderRecipesEndpointPath: '/recipes',
@@ -17,4 +19,6 @@ export const environment = {
   platformProviderGeneratedReportsEndpointPath: '/generated-reports',
   platformProviderPlansEndpointPath: '/plans',
   platformProviderSubscriptionsEndpointPath: '/subscriptions',
+  platformProviderAlertsEndpointPath: '/alerts',
+  platformProviderUserPreferencesEndpointPath: '/users/me/preferences',
 };

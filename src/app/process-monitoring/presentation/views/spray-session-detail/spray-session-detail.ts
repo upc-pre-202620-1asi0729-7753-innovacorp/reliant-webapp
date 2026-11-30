@@ -20,6 +20,7 @@ import {ProcessReading} from '../../../domain/model/process-reading.entity';
 import {RecipeParameter} from '../../../../equipment/domain/model/recipe.entity';
 import {classify} from '../../../domain/model/band';
 import {AbortSessionDialog} from '../../components/abort-session-dialog/abort-session-dialog';
+import {AssignSessionDialog, SessionAssignment} from '../../components/assign-session-dialog/assign-session-dialog';
 import {GenerateReportDialog} from '../../../../reporting/presentation/components/generate-report-dialog/generate-report-dialog';
 
 /**
@@ -62,7 +63,7 @@ export class SpraySessionDetail implements OnDestroy {
     effect(() => {
       const s = this.session();
       if (!s) return;
-      if (s.isActive) this.store.startPolling(s.id);
+      if (s.acceptsReadings) this.store.startPolling(s.id);
       else this.store.loadReadings(s.id);
     });
   }
@@ -142,6 +143,14 @@ export class SpraySessionDetail implements OnDestroy {
 
   ngOnDestroy() {
     this.store.clearReadings();
+  }
+
+  assign() {
+    const s = this.session();
+    if (!s) return;
+    this.#dialog.open(AssignSessionDialog, {data: s, width: '480px'}).afterClosed().subscribe((a: SessionAssignment | undefined) => {
+      if (a) this.store.assignSession(s.id, a.recuperationId, a.recipeNumber);
+    });
   }
 
   complete() {

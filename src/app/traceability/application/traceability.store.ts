@@ -5,6 +5,9 @@ import {RecoveredComponent} from '../domain/model/component.entity';
 import {Recuperation} from '../domain/model/recuperation.entity';
 import {TraceabilityApi} from '../infrastructure/traceability-api';
 import {IamStore} from '../../iam/application/iam.store';
+import {FieldReturn, PcrComplianceEntry, PcrComplianceGrouping} from '../domain/model/field-return.entity';
+import {ComponentHistory} from '../infrastructure/components-api-endpoint';
+import {RegisterFieldReturnRequest} from '../infrastructure/field-returns-response';
 
 @Injectable({providedIn: 'root'})
 export class TraceabilityStore {
@@ -25,6 +28,12 @@ export class TraceabilityStore {
   readonly openRecuperations = computed(() =>
     this.recuperations().filter(r => r.status === 'RECEIVED' || r.status === 'IN_PROGRESS' || r.status === 'REWORK'));
 
+  /** History of the component being viewed and the PCR compliance report, loaded on demand. */
+  readonly #historySignal = signal<ComponentHistory | null>(null);
+  readonly history = this.#historySignal.asReadonly();
+  readonly #pcrComplianceSignal = signal<PcrComplianceEntry[]>([]);
+  readonly pcrCompliance = this.#pcrComplianceSignal.asReadonly();
+
   readonly #loadingSignal = signal<boolean>(false);
   readonly loading = this.#loadingSignal.asReadonly();
   readonly #errorSignal = signal<string | null>(null);
@@ -38,10 +47,14 @@ export class TraceabilityStore {
 
   reload(): void {
     this.#loadedSignal.set(false);
-    if (!this.#iam.organizationId() || !this.#iam.isSupplier()) {
+    if (!this.#iam.organizationId()) {
       this.#customersSignal.set([]);
       this.#componentsSignal.set([]);
       this.#recuperationsSignal.set([]);
+      return;
+    }
+    if (this.#iam.isAssetOwner()) {
+      this.#loadOwnerComponents();
       return;
     }
     this.#loadingSignal.set(true);
@@ -58,6 +71,46 @@ export class TraceabilityStore {
         this.#loadedSignal.set(true);
       }
     });
+  }
+
+  /** Asset owners see the components every supplier recovered for them, with the supplier name and last delivery (US39). */
+  #loadOwnerComponents(): void {
+    this.#loadingSignal.set(true);
+    this.#errorSignal.set(null);
+    this.#customersSignal.set([]);
+    this.#recuperationsSignal.set([]);
+    this.#api.getComponents().subscribe({
+      next: components => {
+        this.#componentsSignal.set(components);
+        this.#loadingSignal.set(false);
+        this.#loadedSignal.set(true);
+      },
+      error: err => {
+        this.#errorSignal.set(this.#formatError(err, 'Failed to load components'));
+        this.#loadingSignal.set(false);
+        this.#loadedSignal.set(true);
+      }
+    });
+  }
+
+  loadHistory(componentId: number): void {
+    this.#historySignal.set(null);
+    this.#run(this.#api.getComponentHistory(componentId), history => this.#historySignal.set(history), 'Failed to load component history');
+  }
+
+  registerFieldReturn(componentId: number, request: RegisterFieldReturnRequest, onDone?: (created: FieldReturn) => void): void {
+    this.#run(this.#api.registerFieldReturn(componentId, request), created => {
+      this.#historySignal.update(h => h && h.component.id === componentId ? {...h, fieldReturns: [...h.fieldReturns, created]} : h);
+      this.#componentsSignal.update(list => list.map(c => {
+        if (c.id === componentId) c.status = 'RETURNED';
+        return c;
+      }));
+      onDone?.(created);
+    }, 'Failed to register field return');
+  }
+
+  loadPcrCompliance(groupBy: PcrComplianceGrouping, from?: string | null, to?: string | null): void {
+    this.#run(this.#api.getPcrCompliance(groupBy, from, to), entries => this.#pcrComplianceSignal.set(entries), 'Failed to load PCR compliance');
   }
 
   #loadComponents(customers: Customer[]): void {
@@ -120,7 +173,7 @@ export class TraceabilityStore {
     }, 'Failed to register component');
   }
 
-  getRecuperationById(id: number): Signal<Recuperation | undefined> {
+  getRecuperationById(id: number | null): Signal<Recuperation | undefined> {
     return computed(() => id ? this.recuperations().find(r => r.id === id) : undefined);
   }
 

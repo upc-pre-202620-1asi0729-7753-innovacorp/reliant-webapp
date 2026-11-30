@@ -1,0 +1,53 @@
+<div class="container-with-spacing">
+  <h1 class="title">{{ 'preferences.title' | translate }}</h1>
+  <p class="subtitle">{{ 'preferences.subtitle' | translate }}</p>
+
+  @if (store.loading()) { <mat-spinner diameter="32"></mat-spinner> }
+  @if (store.error()) { <p class="error">{{ store.error() }}</p> }
+  @if (store.saved()) { <p class="ok">{{ 'preferences.saved' | translate }}</p> }
+
+  <form [formGroup]="form" (ngSubmit)="save()" class="grid">
+    <mat-card appearance="outlined" class="card">
+      <mat-card-title>{{ 'preferences.units' | translate }}</mat-card-title>
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'preferences.temperature' | translate }}</mat-label>
+          <mat-select formControlName="temperatureUnit">
+            @for (u of temperatureUnits; track u) { <mat-option [value]="u">{{ ('preferences.unit-option.' + u) | translate }}</mat-option> }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'preferences.pressure' | translate }}</mat-label>
+          <mat-select formControlName="pressureUnit">
+            @for (u of pressureUnits; track u) { <mat-option [value]="u">{{ ('preferences.unit-option.' + u) | translate }}</mat-option> }
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'preferences.flow' | translate }}</mat-label>
+          <mat-select formControlName="flowUnit">
+            @for (u of flowUnits; track u) { <mat-option [value]="u">{{ ('preferences.unit-option.' + u) | translate }}</mat-option> }
+          </mat-select>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined" class="card">
+      <mat-card-title>{{ 'preferences.alerts' | translate }}</mat-card-title>
+      <mat-card-content class="toggles">
+        <mat-slide-toggle formControlName="alertsInApp">{{ 'preferences.alerts-in-app' | translate }}</mat-slide-toggle>
+        <mat-slide-toggle formControlName="alertsByEmail">{{ 'preferences.alerts-by-email' | translate }}</mat-slide-toggle>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'preferences.minimum-severity' | translate }}</mat-label>
+          <mat-select formControlName="minimumAlertSeverity">
+            @for (s of severities; track s) { <mat-option [value]="s">{{ ('preferences.severity-option.' + s) | translate }}</mat-option> }
+          </mat-select>
+          <mat-hint>{{ 'preferences.minimum-severity-hint' | translate }}</mat-hint>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid || store.loading()">{{ 'preferences.save' | translate }}</button>
+    </div>
+  </form>
+</div>

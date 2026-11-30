@@ -7,8 +7,11 @@ import {HvofSystemsApiEndpoint} from './hvof-systems-api-endpoint';
 import {ControllersApiEndpoint} from './controllers-api-endpoint';
 import {HvofSubsystemsApiEndpoint} from './hvof-subsystems-api-endpoint';
 import {HvofSubsystem} from '../domain/model/hvof-subsystem.entity';
-import {Recipe} from '../domain/model/recipe.entity';
+import {DerivedParameter, Recipe} from '../domain/model/recipe.entity';
 import {RecipesApiEndpoint} from './recipes-api-endpoint';
+import {ControllerTagsApiEndpoint} from './controller-tags-api-endpoint';
+import {ControllerTag, ImportedTag, TagMapping} from '../domain/model/controller-tag.entity';
+import {HvofSystemStatus} from '../domain/model/hvof-system.entity';
 
 @Injectable({providedIn: 'root'})
 export class EquipmentApi extends BaseApi {
@@ -16,6 +19,7 @@ export class EquipmentApi extends BaseApi {
   readonly #controllersEndpoint = new ControllersApiEndpoint(this.http);
   readonly #subsystemsEndpoint = new HvofSubsystemsApiEndpoint(this.http);
   readonly #recipesEndpoint = new RecipesApiEndpoint(this.http);
+  readonly #tagsEndpoint = new ControllerTagsApiEndpoint(this.http);
 
   getHvofSystemsByOrganizationId(organizationId: number): Observable<HvofSystem[]> {
     return this.#hvofSystemsEndpoint.getAllBy({organizationId});
@@ -27,6 +31,22 @@ export class EquipmentApi extends BaseApi {
 
   createHvofSystem(system: HvofSystem): Observable<HvofSystem> {
     return this.#hvofSystemsEndpoint.create(system);
+  }
+
+  changeHvofSystemStatus(hvofSystemId: number, status: HvofSystemStatus): Observable<HvofSystem> {
+    return this.#hvofSystemsEndpoint.changeStatus(hvofSystemId, status);
+  }
+
+  getControllerTags(hvofSystemId: number, controllerId: number): Observable<ControllerTag[]> {
+    return this.#tagsEndpoint.getAll(hvofSystemId, controllerId);
+  }
+
+  importControllerTags(hvofSystemId: number, controllerId: number, tags: ImportedTag[]): Observable<ControllerTag[]> {
+    return this.#tagsEndpoint.import(hvofSystemId, controllerId, tags);
+  }
+
+  confirmTagMapping(hvofSystemId: number, controllerId: number, tagId: number, mapping: TagMapping): Observable<ControllerTag> {
+    return this.#tagsEndpoint.confirmMapping(hvofSystemId, controllerId, tagId, mapping);
   }
 
   getControllersBySystemId(hvofSystemId: number): Observable<Controller[]> {
@@ -55,5 +75,9 @@ export class EquipmentApi extends BaseApi {
 
   publishRecipe(recipeId: number): Observable<Recipe> {
     return this.#recipesEndpoint.publish(recipeId);
+  }
+
+  defineDerivedParameters(recipeId: number, derivedParameters: DerivedParameter[]): Observable<Recipe> {
+    return this.#recipesEndpoint.defineDerivedParameters(recipeId, derivedParameters);
   }
 }

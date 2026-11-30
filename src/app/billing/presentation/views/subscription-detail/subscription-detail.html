@@ -16,7 +16,11 @@
             </mat-chip-set>
           </dd>
         </dl>
+        <p class="hint">{{ 'billing.trial-hint' | translate }}</p>
       </mat-card-content>
+      <mat-card-actions align="end">
+        <button mat-stroked-button color="primary" (click)="choosePlan()">{{ 'billing.change-plan' | translate }}</button>
+      </mat-card-actions>
     </mat-card>
   } @else {
     <p>{{ 'billing.none' | translate }}</p>

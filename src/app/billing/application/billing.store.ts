@@ -26,7 +26,7 @@ export class BillingStore {
     const organizationId = this.#iam.organizationId();
     if (!organizationId) return;
     this.#api.getPlans().subscribe({next: plans => this.#plansSignal.set(plans)});
-    this.#api.getSubscriptionsByOrganizationId(organizationId).subscribe({next: subs => this.#subscriptionsSignal.set(subs)});
+    this.#api.getSubscriptions().subscribe({next: subs => this.#subscriptionsSignal.set(subs)});
   }
 
   canSelect(plan: Plan): boolean {

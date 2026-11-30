@@ -20,4 +20,7 @@ export interface FaultCaseResource extends BaseResource {
   resolvedBy: number | null;
   resolvedAt: string | null;
   resolutionNotes: string | null;
+  recurring?: boolean;
+  occurrencesInPeriod?: number;
+  recurrencePeriodDays?: number;
 }

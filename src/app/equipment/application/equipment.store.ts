@@ -1,10 +1,11 @@
 import {computed, inject, Injectable, Signal, signal} from '@angular/core';
 import {forkJoin, Observable, of, retry} from 'rxjs';
-import {HvofSystem} from '../domain/model/hvof-system.entity';
+import {HvofSystem, HvofSystemStatus} from '../domain/model/hvof-system.entity';
 import {Controller} from '../domain/model/controller.entity';
 import {EquipmentApi} from '../infrastructure/equipment-api';
 import {HvofSubsystem} from '../domain/model/hvof-subsystem.entity';
-import {Recipe} from '../domain/model/recipe.entity';
+import {DerivedParameter, Recipe} from '../domain/model/recipe.entity';
+import {ControllerTag, ImportedTag, TagMapping} from '../domain/model/controller-tag.entity';
 import {IamStore} from '../../iam/application/iam.store';
 
 /**
@@ -28,6 +29,11 @@ export class EquipmentStore {
 
   readonly #recipesSignal = signal<Recipe[]>([]);
   readonly recipes = this.#recipesSignal.asReadonly();
+
+  /** Tag catalog of the controller being mapped; loaded on demand by the tag mapping view. */
+  readonly #tagsSignal = signal<ControllerTag[]>([]);
+  readonly tags = this.#tagsSignal.asReadonly();
+  readonly mappedTagCount = computed(() => this.tags().filter(t => t.isMapped).length);
 
   readonly #loadingSignal = signal<boolean>(false);
   readonly loading = this.#loadingSignal.asReadonly();
@@ -150,6 +156,25 @@ export class EquipmentStore {
     }, 'Failed to register HVOF system');
   }
 
+  changeHvofSystemStatus(id: number, status: HvofSystemStatus): void {
+    this.#run(this.#api.changeHvofSystemStatus(id, status), changed =>
+      this.#hvofSystemsSignal.update(list => list.map(s => s.id === changed.id ? changed : s)), 'Failed to change HVOF system status');
+  }
+
+  loadControllerTags(hvofSystemId: number, controllerId: number): void {
+    this.#tagsSignal.set([]);
+    this.#run(this.#api.getControllerTags(hvofSystemId, controllerId), tags => this.#tagsSignal.set(tags), 'Failed to load controller tags');
+  }
+
+  importControllerTags(hvofSystemId: number, controllerId: number, tags: ImportedTag[]): void {
+    this.#run(this.#api.importControllerTags(hvofSystemId, controllerId, tags), imported => this.#tagsSignal.set(imported), 'Failed to import controller tags');
+  }
+
+  confirmTagMapping(hvofSystemId: number, controllerId: number, tagId: number, mapping: TagMapping): void {
+    this.#run(this.#api.confirmTagMapping(hvofSystemId, controllerId, tagId, mapping), confirmed =>
+      this.#tagsSignal.update(list => list.map(t => t.id === confirmed.id ? confirmed : t)), 'Failed to confirm tag mapping');
+  }
+
   addController(controller: Controller): void {
     this.#run(this.#api.createController(controller), created =>
       this.#controllersSignal.update(list => [...list, created]), 'Failed to register controller');
@@ -163,6 +188,11 @@ export class EquipmentStore {
   addRecipe(recipe: Recipe): void {
     this.#run(this.#api.createRecipe(recipe), created =>
       this.#recipesSignal.update(list => [...list, created]), 'Failed to create recipe');
+  }
+
+  defineDerivedParameters(recipeId: number, derivedParameters: DerivedParameter[]): void {
+    this.#run(this.#api.defineDerivedParameters(recipeId, derivedParameters), updated =>
+      this.#recipesSignal.update(list => list.map(r => r.id === updated.id ? updated : r)), 'Failed to define derived parameters');
   }
 
   publishRecipe(id: number): void {

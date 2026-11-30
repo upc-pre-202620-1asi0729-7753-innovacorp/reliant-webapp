@@ -21,6 +21,15 @@ export interface RecipeParameter {
   unitCategory: string;
 }
 
+/** A parameter the platform computes from two measured parameters of the recipe on every telemetry batch (US55). */
+export interface DerivedParameter {
+  name: string;
+  leftParameter: string;
+  operator: '+' | '-' | '*' | '/';
+  rightParameter: string;
+  unitSymbol: string;
+}
+
 export class Recipe implements BaseEntity {
   #id: number;
   #hvofSystemId: number;
@@ -30,10 +39,11 @@ export class Recipe implements BaseEntity {
   #status: RecipeStatus;
   #applicabilities: RecipeApplicability[];
   #parameters: RecipeParameter[];
+  #derivedParameters: DerivedParameter[];
 
   constructor(props: {
     id: number; hvofSystemId: number; recipeNumber: number; name: string; powderSpecification: string;
-    status: RecipeStatus; applicabilities: RecipeApplicability[]; parameters: RecipeParameter[];
+    status: RecipeStatus; applicabilities: RecipeApplicability[]; parameters: RecipeParameter[]; derivedParameters?: DerivedParameter[];
   }) {
     this.#id = props.id;
     this.#hvofSystemId = props.hvofSystemId;
@@ -43,6 +53,7 @@ export class Recipe implements BaseEntity {
     this.#status = props.status;
     this.#applicabilities = props.applicabilities;
     this.#parameters = props.parameters;
+    this.#derivedParameters = props.derivedParameters ?? [];
   }
 
   get id(): number { return this.#id; }
@@ -61,6 +72,8 @@ export class Recipe implements BaseEntity {
   set applicabilities(value: RecipeApplicability[]) { this.#applicabilities = value; }
   get parameters(): RecipeParameter[] { return this.#parameters; }
   set parameters(value: RecipeParameter[]) { this.#parameters = value; }
+  get derivedParameters(): DerivedParameter[] { return this.#derivedParameters; }
+  set derivedParameters(value: DerivedParameter[]) { this.#derivedParameters = value; }
 
   parameterFor(parameter: string): RecipeParameter | undefined {
     return this.#parameters.find(p => p.parameter === parameter);

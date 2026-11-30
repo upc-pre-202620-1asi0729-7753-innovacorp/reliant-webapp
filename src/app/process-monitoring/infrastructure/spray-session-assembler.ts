@@ -10,7 +10,8 @@ export class SpraySessionAssembler implements BaseAssembler<SpraySession, SprayS
     return new SpraySession({
       id: r.id, hvofSystemId: r.hvofSystemId, recuperationId: r.recuperationId, operatorId: r.operatorId,
       recipeNumber: r.recipeNumber, startedAt: r.startedAt, endedAt: r.endedAt ?? null, timeZone: r.timeZone,
-      status: r.status, abortReason: r.abortReason ?? null
+      status: r.status, abortReason: r.abortReason ?? null, recipeVerification: r.recipeVerification ?? 'PENDING',
+      recipeApplicabilityWarning: r.recipeApplicabilityWarning ?? false, currentPassStartedAt: r.currentPassStartedAt ?? null
     });
   }
   toResourceFromEntity(e: SpraySession): SpraySessionResource {

@@ -13,18 +13,20 @@ const faultDiagnosisRoutes = () => import('./fault-diagnosis/presentation/fault-
 const reportingRoutes = () => import('./reporting/presentation/reporting.routes').then(m => m.reportingRoutes);
 const iamRoutes = () => import('./iam/presentation/iam.routes').then(m => m.iamRoutes);
 const billingRoutes = () => import('./billing/presentation/billing.routes').then(m => m.billingRoutes);
+const notificationsRoutes = () => import('./notifications/presentation/notifications.routes').then(m => m.notificationsRoutes);
 
 export const routes: Routes = [
   { path: 'home',               component:     Home,                    title: `${baseTitle} - Home`,  canActivate: [iamGuard] },
   { path: 'quick-start',        loadComponent: quickStart,              title: `${baseTitle} - Quick Start`, canActivate: [supplierGuard] },
   { path: 'about',              loadComponent: about,                   title: `${baseTitle} - About` },
-  { path: 'traceability',       loadChildren:  traceabilityRoutes,      canActivate: [supplierGuard] },
+  { path: 'traceability',       loadChildren:  traceabilityRoutes,      canActivate: [iamGuard] },
   { path: 'equipment',          loadChildren:  equipmentRoutes,         canActivate: [supplierGuard] },
   { path: 'process-monitoring', loadChildren:  processMonitoringRoutes, canActivate: [supplierGuard] },
   { path: 'fault-diagnosis',    loadChildren:  faultDiagnosisRoutes,    canActivate: [supplierGuard] },
   { path: 'reporting',          loadChildren:  reportingRoutes,         canActivate: [supplierGuard] },
   { path: 'iam',                loadChildren:  iamRoutes },
   { path: 'billing',            loadChildren:  billingRoutes,           canActivate: [iamGuard] },
+  { path: 'notifications',      loadChildren:  notificationsRoutes,     canActivate: [iamGuard] },
   { path: '',                   redirectTo:    '/home', pathMatch: 'full' },
   { path: '**',                 loadComponent: pageNotFound,            title: `${baseTitle} - Page Not Found` },
 ];

@@ -1,5 +1,8 @@
 import {Component, computed, effect, inject, signal, viewChild} from '@angular/core';
 import {Router} from '@angular/router';
+import {MatDialog} from '@angular/material/dialog';
+import {AssignSessionDialog, SessionAssignment} from '../../components/assign-session-dialog/assign-session-dialog';
+import {SpraySession} from '../../../domain/model/spray-session.entity';
 import {DatePipe} from '@angular/common';
 import {FormsModule} from '@angular/forms';
 import {MatTableDataSource, MatTableModule} from '@angular/material/table';
@@ -48,6 +51,7 @@ export class SpraySessionList {
   readonly equipment = inject(EquipmentStore);
   readonly traceability = inject(TraceabilityStore);
   protected router = inject(Router);
+  #dialog = inject(MatDialog);
 
   displayedColumns: string[] = [
     'id',
@@ -118,8 +122,15 @@ export class SpraySessionList {
     return this.equipment.getHvofSystemById(id)()?.code ?? `#${id}`;
   }
 
-  workOrder(id: number): string {
+  workOrder(id: number | null): string {
+    if (id === null) return '—';
     return this.traceability.getRecuperationById(id)()?.workOrderNumber ?? `#${id}`;
+  }
+
+  assign(session: SpraySession) {
+    this.#dialog.open(AssignSessionDialog, {data: session, width: '480px'}).afterClosed().subscribe((a: SessionAssignment | undefined) => {
+      if (a) this.store.assignSession(session.id, a.recuperationId, a.recipeNumber);
+    });
   }
 
   startSession() {

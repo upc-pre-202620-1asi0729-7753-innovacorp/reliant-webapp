@@ -1,0 +1,63 @@
+<div class="container-with-spacing">
+  <h1 class="title">{{ 'pcr.title' | translate }}</h1>
+  <p class="subtitle">{{ 'pcr.subtitle' | translate }}</p>
+
+  <div class="filters">
+    <mat-button-toggle-group [value]="groupBy()" (change)="changeGrouping($event.value)">
+      @for (g of groupings; track g) { <mat-button-toggle [value]="g">{{ ('pcr.group-option.' + g) | translate }}</mat-button-toggle> }
+    </mat-button-toggle-group>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'spray-sessions.filter-from' | translate }}</mat-label>
+      <input matInput [matDatepicker]="fromPicker" [ngModel]="from()" (ngModelChange)="from.set($event)">
+      <mat-datepicker-toggle matIconSuffix [for]="fromPicker"></mat-datepicker-toggle>
+      <mat-datepicker #fromPicker></mat-datepicker>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'spray-sessions.filter-to' | translate }}</mat-label>
+      <input matInput [matDatepicker]="toPicker" [ngModel]="to()" (ngModelChange)="to.set($event)">
+      <mat-datepicker-toggle matIconSuffix [for]="toPicker"></mat-datepicker-toggle>
+      <mat-datepicker #toPicker></mat-datepicker>
+    </mat-form-field>
+    <button mat-stroked-button (click)="search()"><mat-icon>search</mat-icon> {{ 'pcr.search' | translate }}</button>
+  </div>
+
+  @if (store.loading()) { <mat-spinner diameter="32"></mat-spinner> }
+  @if (store.error()) { <p class="error">{{ store.error() }}</p> }
+
+  @if (store.pcrCompliance().length === 0 && !store.loading()) {
+    <p class="muted">{{ 'pcr.empty' | translate }}</p>
+  } @else {
+    <table mat-table [dataSource]="store.pcrCompliance()" class="mat-elevation-z2 full-width">
+      <ng-container matColumnDef="group">
+        <th mat-header-cell *matHeaderCellDef>{{ ('pcr.group-option.' + groupBy()) | translate }}</th>
+        <td mat-cell *matCellDef="let e"><strong>{{ e.groupLabel }}</strong></td>
+      </ng-container>
+      <ng-container matColumnDef="totalReturned">
+        <th mat-header-cell *matHeaderCellDef>{{ 'pcr.total-returned' | translate }}</th>
+        <td mat-cell *matCellDef="let e">{{ e.totalReturned }}</td>
+      </ng-container>
+      <ng-container matColumnDef="achievedPcr">
+        <th mat-header-cell *matHeaderCellDef>{{ 'pcr.achieved' | translate }}</th>
+        <td mat-cell *matCellDef="let e">{{ e.achievedPcr }}</td>
+      </ng-container>
+      <ng-container matColumnDef="prematureFailures">
+        <th mat-header-cell *matHeaderCellDef>{{ 'pcr.premature' | translate }}</th>
+        <td mat-cell *matCellDef="let e" [class.danger]="e.prematureFailures > 0">{{ e.prematureFailures }}</td>
+      </ng-container>
+      <ng-container matColumnDef="notEvaluable">
+        <th mat-header-cell *matHeaderCellDef>{{ 'pcr.not-evaluable' | translate }}</th>
+        <td mat-cell *matCellDef="let e">{{ e.notEvaluable }}</td>
+      </ng-container>
+      <ng-container matColumnDef="complianceRate">
+        <th mat-header-cell *matHeaderCellDef>{{ 'pcr.compliance' | translate }}</th>
+        <td mat-cell *matCellDef="let e"><span class="pill {{ rateClass(e.complianceRate) }}">{{ e.complianceRate | percent:'1.0-1' }}</span></td>
+      </ng-container>
+      <ng-container matColumnDef="averageServiceLifeHours">
+        <th mat-header-cell *matHeaderCellDef>{{ 'pcr.average-life' | translate }}</th>
+        <td mat-cell *matCellDef="let e">{{ e.averageServiceLifeHours | number:'1.0-0' }} h</td>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns;"></tr>
+    </table>
+  }
+</div>

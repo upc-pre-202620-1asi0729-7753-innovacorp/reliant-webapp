@@ -1,0 +1,22 @@
+@if (iam.isSignedIn() && iam.isAdmin()) {
+  @if (store.subscription(); as sub) {
+    <div class="banner" [class.warn]="sub.daysToExpiry <= 7">
+      <mat-icon>card_membership</mat-icon>
+      <span class="text">
+        {{ 'billing.banner.plan' | translate: { plan: store.currentPlan()?.name ?? '—' } }}
+        @if (store.currentPlan(); as plan) {
+          · {{ plan.monthlyPriceAmount | currency:plan.monthlyPriceCurrency }} {{ 'billing.per-month' | translate }}
+        }
+        · {{ 'billing.days-left' | translate: { days: sub.daysToExpiry } }}
+        · {{ 'billing.banner.until' | translate: { date: (sub.endDate | date:'mediumDate') } }}
+      </span>
+      <a mat-button routerLink="/billing/subscription">{{ 'billing.banner.manage' | translate }}</a>
+    </div>
+  } @else if (store.plans().length > 0) {
+    <div class="banner warn">
+      <mat-icon>warning</mat-icon>
+      <span class="text">{{ 'billing.none' | translate }}</span>
+      <a mat-button routerLink="/billing/plans">{{ 'billing.choose' | translate }}</a>
+    </div>
+  }
+}

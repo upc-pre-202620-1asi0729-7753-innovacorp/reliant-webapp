@@ -1,0 +1,8 @@
+@if (iam.isSignedIn()) {
+  <a mat-icon-button routerLink="/notifications/alerts" class="bell" [class.critical]="store.criticalPendingCount() > 0"
+     [matTooltip]="'alerts.bell-tooltip' | translate: {count: store.pendingCount()}" aria-label="Alerts">
+    <mat-icon [matBadge]="store.pendingCount()" [matBadgeHidden]="store.pendingCount() === 0" matBadgeColor="warn" matBadgeSize="small">
+      {{ store.pendingCount() > 0 ? 'notifications_active' : 'notifications' }}
+    </mat-icon>
+  </a>
+}

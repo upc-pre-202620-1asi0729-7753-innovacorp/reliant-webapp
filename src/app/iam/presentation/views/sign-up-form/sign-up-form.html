@@ -2,6 +2,7 @@
   <mat-card appearance="outlined" class="auth-card">
     <mat-card-header><mat-card-title>{{ 'iam.sign-up.title' | translate }}</mat-card-title></mat-card-header>
     <mat-card-content>
+      <p class="hint">{{ 'iam.sign-up.trial-hint' | translate }}</p>
       <mat-stepper linear #stepper>
         <mat-step [stepControl]="organizationForm" [label]="'iam.sign-up.organization-step' | translate">
           <form [formGroup]="organizationForm" class="form">

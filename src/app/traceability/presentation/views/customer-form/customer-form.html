@@ -11,6 +11,7 @@
     <mat-form-field>
       <mat-label>{{ 'customer.ruc' | translate }}</mat-label>
       <input matInput formControlName="ruc" maxlength="11" required>
+      <mat-hint>{{ 'customer.ruc-hint' | translate }}</mat-hint>
       @if (isInvalidControl(form, 'ruc')) {
         <mat-error>{{ 'customer.error.ruc-invalid' | translate }}</mat-error>
       }

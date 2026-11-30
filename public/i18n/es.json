@@ -9,11 +9,16 @@
     "about": "Acerca de",
     "users": "Usuarios",
     "subscription": "Suscripción",
+    "plans": "Planes",
     "fault-cases": "Casos de falla",
     "fault-rules": "Reglas de diagnóstico",
     "quick-start": "Puesta en marcha",
     "report-templates": "Plantillas de reporte",
-    "generated-reports": "Reportes generados"
+    "generated-reports": "Reportes generados",
+    "alerts": "Alertas",
+    "preferences": "Preferencias",
+    "pcr-compliance": "Cumplimiento PCR",
+    "fault-frequency": "Frecuencia de fallas"
   },
   "home": {
     "title": "Bienvenido a Reliant",
@@ -32,7 +37,10 @@
     "actions": "Acciones",
     "new": "Nuevo cliente",
     "edit": "Editar",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "asset-owner": "Asset owner",
+    "linked": "Vinculado a la organización",
+    "not-linked": "Aún no registrado"
   },
   "customer": {
     "new-title": "Nuevo cliente",
@@ -46,7 +54,8 @@
     "error": {
       "legal-name-required": "La razón social es obligatoria",
       "ruc-invalid": "El RUC debe tener 11 dígitos"
-    }
+    },
+    "ruc-hint": "Cuando la minera se registre como asset owner con este RUC, el cliente se vinculará automáticamente."
   },
   "components": {
     "list-title": "Componentes",
@@ -59,7 +68,10 @@
     "status": "Estado",
     "actions": "Acciones",
     "new": "Nuevo componente",
-    "edit": "Editar"
+    "edit": "Editar",
+    "supplier": "Proveedor",
+    "last-delivered": "Última entrega",
+    "history": "Historial y retornos de campo"
   },
   "component": {
     "new-title": "Nuevo componente",
@@ -177,7 +189,9 @@
     },
     "error": {
       "required": "Este campo es obligatorio"
-    }
+    },
+    "status-hint": "La telemetría solo se acepta mientras el sistema está Activo. Cambia el estado desde la etiqueta.",
+    "tab-sessions": "Sesiones"
   },
   "controllers": {
     "number": "#",
@@ -189,7 +203,8 @@
     "actions": "Acciones",
     "new": "Nuevo controlador",
     "edit": "Editar",
-    "empty": "Aún no hay controladores registrados."
+    "empty": "Aún no hay controladores registrados.",
+    "tags": "Tags"
   },
   "controller": {
     "new-title": "Nuevo controlador",
@@ -282,7 +297,16 @@
       "active": "Activa",
       "completed": "Completada",
       "aborted": "Abortada",
-      "interrupted": "Interrumpida"
+      "interrupted": "Interrumpida",
+      "unassigned": "Sin asignar"
+    },
+    "assign": "Asignar",
+    "verification": "Verificación de receta",
+    "unassigned-banner": "{{count}} sesión(es) abiertas por la telemetría esperan ser asignadas a una orden y receta.",
+    "verification-option": {
+      "PENDING": "Pendiente",
+      "VERIFIED": "Verificada",
+      "MISMATCH": "No coincide"
     }
   },
   "spray-session": {
@@ -313,7 +337,9 @@
       "DRAFT": "Borrador",
       "ACTIVE": "Activa",
       "RETIRED": "Retirada"
-    }
+    },
+    "derived": "Derivados",
+    "derived-edit": "Parámetros derivados"
   },
   "recipe": {
     "new-title": "Nueva receta",
@@ -399,7 +425,11 @@
     "analysis": "Análisis",
     "tab-live": "En vivo",
     "tab-trends": "Tendencias",
-    "generate-pdf": "Generar PDF"
+    "generate-pdf": "Generar PDF",
+    "verification": "Receta del controlador",
+    "applicability-warning": "Receta no aplicable al componente",
+    "spraying-since": "Rociando desde",
+    "unassigned-hint": "La telemetría abrió esta sesión porque el sistema no tenía una activa. Asígnala a una orden de recuperación y una receta para clasificar las lecturas contra sus bandas."
   },
   "page-not-found": {
     "title": "Página no encontrada",
@@ -493,6 +523,13 @@
     "expiring-soon": "Próxima a vencer",
     "none": "Tu organización aún no tiene una suscripción activa.",
     "choose": "Elegir un plan",
+    "change-plan": "Cambiar de plan",
+    "trial-hint": "Las organizaciones nuevas empiezan con una prueba de 30 días del plan de su segmento. Elegir otro plan reemplaza la suscripción actual.",
+    "banner": {
+      "plan": "Tu organización está en el plan {{ plan }}",
+      "until": "vigente hasta el {{ date }}",
+      "manage": "Gestionar suscripción"
+    },
     "status-option": {
       "ACTIVE": "Activa",
       "EXPIRED": "Vencida",
@@ -639,7 +676,10 @@
       "open": "Abierto",
       "acknowledged": "Reconocido",
       "resolved": "Resuelto"
-    }
+    },
+    "kpi-recurring": "Patrones recurrentes (abiertos)",
+    "frequency-report": "Reporte de frecuencia",
+    "recurring": "recurrente · {{count}} en {{days}} días"
   },
   "fault-case": {
     "back": "Volver a casos de falla",
@@ -671,8 +711,10 @@
     "band": "Banda",
     "probable-cause": "Causa probable",
     "recommended-action": "Acción recomendada",
-    "cooldown": "Enfriamiento",
-    "edit": "Editar"
+    "cooldown": "Tiempo de espera",
+    "edit": "Editar",
+    "restore-defaults": "Restaurar reglas FESA",
+    "empty": "La organización aún no tiene reglas de diagnóstico. Restaura las reglas FESA o crea las tuyas: sin reglas no se abre ningún caso de falla."
   },
   "fault-rule": {
     "new-title": "Nueva regla de diagnóstico",
@@ -879,5 +921,233 @@
         "open_cases": "Casos de falla abiertos"
       }
     }
+  },
+  "alerts": {
+    "list-title": "Alertas",
+    "subtitle": "Desviaciones, fallas críticas, patrones recurrentes, recetas incoherentes, sesiones sin asignar y fallas prematuras detectadas por la plataforma",
+    "bell-tooltip": "{{count}} alertas pendientes",
+    "kpi-pending": "Pendientes",
+    "kpi-critical": "Críticas pendientes",
+    "kpi-escalated": "Escaladas",
+    "filter-status": "Estado",
+    "filter-severity": "Severidad",
+    "refresh": "Actualizar",
+    "last-update": "Actualizado",
+    "empty": "No hay alertas para los filtros seleccionados.",
+    "raised-at": "Generada",
+    "severity": "Severidad",
+    "kind": "Tipo",
+    "title": "Alerta",
+    "status": "Estado",
+    "email": "Correo",
+    "actions": "Acciones",
+    "open": "Abrir",
+    "attend": "Marcar como atendida",
+    "status-option": {
+      "ALL": "Todas",
+      "GENERATED": "Pendiente",
+      "ESCALATED": "Escalada",
+      "ATTENDED": "Atendida"
+    },
+    "severity-option": {
+      "ALL": "Todas",
+      "WARNING": "Advertencia",
+      "CRITICAL": "Crítica"
+    },
+    "kind-option": {
+      "PARAMETER_DEVIATION": "Desviación de parámetro",
+      "CRITICAL_FAULT": "Falla crítica",
+      "RECURRING_PATTERN": "Patrón recurrente",
+      "RECIPE_MISMATCH": "Receta incoherente",
+      "UNASSIGNED_SESSION": "Sesión sin asignar",
+      "PREMATURE_FAILURE": "Falla prematura"
+    },
+    "email-option": {
+      "NOT_REQUESTED": "Sin correo solicitado",
+      "SENT": "Correo enviado a {{count}} destinatarios",
+      "FAILED": "El correo falló; la alerta queda aquí"
+    }
+  },
+  "preferences": {
+    "title": "Preferencias",
+    "subtitle": "Unidades de medida y cómo quieres recibir las alertas",
+    "units": "Unidades de medida",
+    "temperature": "Temperatura",
+    "pressure": "Presión",
+    "flow": "Flujo",
+    "unit-option": {
+      "CELSIUS": "°C (Celsius)",
+      "FAHRENHEIT": "°F (Fahrenheit)",
+      "BAR": "bar",
+      "PSI": "psi",
+      "LPM": "L/min",
+      "SCFH": "SCFH"
+    },
+    "alerts": "Alertas",
+    "alerts-in-app": "Mostrar alertas en la aplicación",
+    "alerts-by-email": "Enviarme también un correo",
+    "minimum-severity": "Severidad mínima para el correo",
+    "minimum-severity-hint": "Advertencia envía todas las alertas; Crítica solo las críticas",
+    "severity-option": {
+      "WARNING": "Advertencia y superiores",
+      "CRITICAL": "Solo críticas"
+    },
+    "save": "Guardar preferencias",
+    "saved": "Preferencias guardadas."
+  },
+  "tags": {
+    "title": "Catálogo de tags del controlador",
+    "back": "Volver al sistema HVOF",
+    "import-title": "Importar el catálogo exportado del controlador",
+    "import-hint": "Pega la exportación como CSV (tag, tipo de dato, descripción) o como un arreglo JSON. La plataforma normaliza los tipos y propone un rol para cada tag; volver a importar solo agrega los tags nuevos.",
+    "catalog": "Catálogo",
+    "import": "Importar catálogo",
+    "mapping-title": "Mapeo de tags",
+    "mapped": "mapeados",
+    "empty": "Aún no hay tags. Importa el catálogo para empezar.",
+    "tag": "Tag",
+    "type": "Tipo de dato",
+    "role": "Rol",
+    "subsystem": "Subsistema",
+    "parameter": "Parámetro del proceso",
+    "unit": "Unidad",
+    "status": "Estado",
+    "actions": "Acciones",
+    "confirm": "Confirmar mapeo",
+    "role-option": {
+      "ANALOG_READING": "Lectura analógica",
+      "STATUS_FLAG": "Indicador de estado",
+      "RECIPE_NUMBER": "Número de receta",
+      "SPRAY_ACTIVE": "Rociado activo",
+      "OTHER": "Ignorar"
+    },
+    "status-option": {
+      "DISCOVERED": "Descubierto",
+      "MAPPED": "Mapeado",
+      "IGNORED": "Ignorado"
+    }
+  },
+  "derived": {
+    "title": "Parámetros derivados",
+    "hint": "La plataforma los calcula a partir de dos parámetros medidos de esta receta en cada lote de telemetría, p. ej. oxygen_fuel_ratio = oxygen_flow / fuel_flow. Solo las recetas en borrador pueden cambiarlos.",
+    "name": "Nombre (snake_case)",
+    "left": "Operando izquierdo",
+    "operator": "Operador",
+    "right": "Operando derecho",
+    "unit": "Unidad",
+    "remove": "Quitar",
+    "empty": "No hay parámetros derivados definidos.",
+    "add": "Agregar parámetro derivado",
+    "cancel": "Cancelar",
+    "save": "Guardar"
+  },
+  "assign-session": {
+    "title": "Asignar sesión",
+    "hint": "Las lecturas y pasadas ya recibidas se conservan; las bandas de la receta elegida se congelan desde ahora.",
+    "order": "Orden de recuperación",
+    "recipe": "Receta activa",
+    "no-orders": "No hay órdenes abiertas. Abre una en Trazabilidad primero.",
+    "no-recipes": "El sistema no tiene receta activa.",
+    "cancel": "Cancelar",
+    "confirm": "Asignar"
+  },
+  "system-sessions": {
+    "search": "Buscar",
+    "empty": "No hay sesiones de este sistema en el rango seleccionado."
+  },
+  "component-detail": {
+    "back": "Volver a componentes",
+    "recuperations": "Recuperaciones",
+    "no-recuperations": "Aún no hay órdenes de recuperación para este componente.",
+    "completed-at": "Completada",
+    "hourmeter-at-entry": "Horómetro al ingreso",
+    "sessions": "Sesiones de rociado",
+    "field-returns": "Retornos de campo",
+    "no-field-returns": "No hay retornos de campo registrados.",
+    "certificates": "Certificados y reportes",
+    "no-certificates": "Aún no se han generado certificados ni reportes de sesión para este componente.",
+    "generated-at": "Generado",
+    "report-kind": "Tipo",
+    "file": "Archivo",
+    "subject": "Sujeto",
+    "certificates-hint": "El PDF se produce del lado del proveedor al generar el reporte; este registro evidencia qué certificados existen para el componente."
+  },
+  "field-return": {
+    "title": "Registrar retorno de campo",
+    "register": "Registrar retorno de campo",
+    "needs-delivery": "El componente debe tener primero una recuperación completada.",
+    "hint": "Horas servidas = horómetro al retorno − horómetro al ingreso de la última recuperación completada, comparadas con el PCR objetivo ({{target}} h).",
+    "hourmeter": "Horómetro al retorno (h)",
+    "hourmeter-hint": "Debe ser igual o mayor al horómetro de la entrega",
+    "returned-at": "Fecha de retorno",
+    "reason": "Motivo",
+    "cancel": "Cancelar",
+    "confirm": "Registrar",
+    "hourmeters": "Horómetro entrega → retorno",
+    "service-life": "Vida en servicio",
+    "pcr-target": "PCR objetivo",
+    "outcome": "Resultado",
+    "origin-sessions": "Sesiones de origen",
+    "outcome-option": {
+      "ACHIEVED": "PCR alcanzado",
+      "PREMATURE_FAILURE": "Falla prematura",
+      "NOT_EVALUABLE": "No evaluable"
+    }
+  },
+  "pcr": {
+    "title": "Cumplimiento PCR",
+    "subtitle": "Retornos de campo frente al PCR objetivo, agrupados por proveedor, modelo de máquina o tipo de componente",
+    "group-option": {
+      "SUPPLIER": "Proveedor",
+      "MACHINE_MODEL": "Modelo de máquina",
+      "COMPONENT_TYPE": "Tipo de componente"
+    },
+    "search": "Buscar",
+    "empty": "No hay retornos de campo en el rango seleccionado.",
+    "total-returned": "Retornados",
+    "achieved": "PCR alcanzado",
+    "premature": "Fallas prematuras",
+    "not-evaluable": "No evaluables",
+    "compliance": "Cumplimiento",
+    "average-life": "Vida promedio en servicio"
+  },
+  "fault-frequency": {
+    "title": "Frecuencia de fallas",
+    "subtitle": "Con qué frecuencia cada parámetro sale de sus bandas por sistema HVOF, y los patrones que se repiten",
+    "recurring-title": "Patrones recurrentes",
+    "days": "Periodo (días)",
+    "threshold": "Umbral (casos)",
+    "search": "Buscar",
+    "no-patterns": "No hay patrones recurrentes en el periodo. La plataforma genera una alerta cuando un patrón alcanza el umbral.",
+    "cases-in": "casos en",
+    "days-lower": "días",
+    "open": "abiertos",
+    "frequency-title": "Frecuencia por sistema, parámetro y banda",
+    "total": "casos en el rango",
+    "empty": "No hay casos de falla en el rango seleccionado.",
+    "chart": "Casos por sistema · parámetro · banda",
+    "cases": "Casos",
+    "last": "Último caso",
+    "recurring": "Recurrente"
+  },
+  "sharing": {
+    "title": "Compartir plantilla",
+    "share": "Compartir",
+    "owner": "Dueño",
+    "users": "Usuarios",
+    "user-ids": "Ids de usuario (separados por coma)",
+    "user-ids-hint": "Pide los ids a tu administrador en Usuarios.",
+    "visibility-option": {
+      "PRIVATE": "Privada",
+      "ORGANIZATION": "Organización",
+      "SHARED": "Compartida"
+    },
+    "visibility-hint": {
+      "PRIVATE": "Solo tú puedes verla y generar reportes con ella.",
+      "ORGANIZATION": "Toda tu organización puede usarla; solo tú puedes editarla.",
+      "SHARED": "Solo los usuarios que elijas (y tú) pueden usarla."
+    },
+    "cancel": "Cancelar",
+    "save": "Guardar"
   }
 }

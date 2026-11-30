@@ -5,9 +5,17 @@
     <p class="subtitle">
       <mat-chip-set>
         <mat-chip>{{ ('hvof-system.fuel-option.' + s.fuelType) | translate }}</mat-chip>
-        <mat-chip>{{ ('hvof-system.status-option.' + s.status) | translate }}</mat-chip>
+        <mat-chip [matMenuTriggerFor]="statusMenu" class="clickable" [class.status-active]="s.status === 'ACTIVE'" [class.status-off]="s.status !== 'ACTIVE'">
+          {{ ('hvof-system.status-option.' + s.status) | translate }} <mat-icon>expand_more</mat-icon>
+        </mat-chip>
+        <mat-menu #statusMenu="matMenu">
+          @for (st of statuses; track st) {
+            <button mat-menu-item (click)="changeStatus(st)" [disabled]="st === s.status">{{ ('hvof-system.status-option.' + st) | translate }}</button>
+          }
+        </mat-menu>
         <mat-chip>S/N {{ s.serialNumber }}</mat-chip>
       </mat-chip-set>
+      @if (s.status !== 'ACTIVE') { <span class="status-hint">{{ 'hvof-system.status-hint' | translate }}</span> }
     </p>
     <mat-tab-group>
       <mat-tab [label]="'hvof-system.tab-controllers' | translate">
@@ -40,6 +48,12 @@
                 <th mat-header-cell *matHeaderCellDef>{{ 'controllers.protocols' | translate }}</th>
                 <td mat-cell *matCellDef="let c">
                   @for (p of c.supportedProtocols; track p.protocol) { <span class="pill">{{ p.protocol }}</span> }
+                </td>
+              </ng-container>
+              <ng-container matColumnDef="actions">
+                <th mat-header-cell *matHeaderCellDef>{{ 'controllers.actions' | translate }}</th>
+                <td mat-cell *matCellDef="let c">
+                  <button mat-stroked-button (click)="openTags(c.id)"><mat-icon>sell</mat-icon> {{ 'controllers.tags' | translate }}</button>
                 </td>
               </ng-container>
               <tr mat-header-row *matHeaderRowDef="controllerColumns"></tr>
@@ -97,11 +111,19 @@
                 <th mat-header-cell *matHeaderCellDef>{{ 'recipes.parameters' | translate }}</th>
                 <td mat-cell *matCellDef="let r">{{ r.parameters.length }}</td>
               </ng-container>
+              <ng-container matColumnDef="derived">
+                <th mat-header-cell *matHeaderCellDef>{{ 'recipes.derived' | translate }}</th>
+                <td mat-cell *matCellDef="let r">
+                  @for (d of r.derivedParameters; track d.name) { <span class="pill" [matTooltip]="d.leftParameter + ' ' + d.operator + ' ' + d.rightParameter">{{ d.name }}</span> }
+                  @if (r.derivedParameters.length === 0) { <span class="muted">—</span> }
+                </td>
+              </ng-container>
               <ng-container matColumnDef="actions">
                 <th mat-header-cell *matHeaderCellDef>{{ 'recipes.actions' | translate }}</th>
                 <td mat-cell *matCellDef="let r">
                   @if (r.status === 'DRAFT') {
-                    <button mat-icon-button aria-label="{{ 'recipes.publish' | translate }}" (click)="publishRecipe(r.id)"><mat-icon>publish</mat-icon></button>
+                    <button mat-icon-button [matTooltip]="'recipes.derived-edit' | translate" (click)="editDerivedParameters(r)"><mat-icon>functions</mat-icon></button>
+                    <button mat-icon-button [matTooltip]="'recipes.publish' | translate" (click)="publishRecipe(r.id)"><mat-icon>publish</mat-icon></button>
                   }
                 </td>
               </ng-container>
@@ -110,6 +132,11 @@
             </table>
           }
           <button mat-raised-button color="primary" (click)="newRecipe()">{{ 'recipes.new' | translate }}</button>
+        </div>
+      </mat-tab>
+      <mat-tab [label]="'hvof-system.tab-sessions' | translate">
+        <div class="tab-content full-width">
+          <app-system-session-history [hvofSystemId]="systemId()"/>
         </div>
       </mat-tab>
     </mat-tab-group>
