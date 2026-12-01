@@ -5,6 +5,7 @@ All notable changes to the Reliant Web Application are documented in this file. 
 ## [3.0.1] - 2026-11-30
 
 ### Fixed
+- English translations not loading: the `Accept-Language` interceptor injected the `TranslateService` while the service was loading its fallback language (`en.json`), so that request failed and every English text showed its key. The interceptor now reads the selected language from local storage.
 - Spanish translation of the *Home* menu option: the sidebar showed the `option.home` key because `es.json` used `option.Dashboard`.
 
 ## [3.0.0] - 2026-11-29
