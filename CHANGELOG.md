@@ -2,6 +2,11 @@
 
 All notable changes to the Reliant Web Application are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [3.0.1] - 2026-11-30
+
+### Fixed
+- Spanish translation of the *Home* menu option: the sidebar showed the `option.home` key because `es.json` used `option.Dashboard`.
+
 ## [3.0.0] - 2026-11-29
 
 ### Added
